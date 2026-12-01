@@ -1,0 +1,2234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>8x.life — work at 8x (no CVs, just proof)</title>
+  <meta
+    name="description"
+    content="Life at 8x: how we operate, who thrives here, who should self-select out, and the 6 open roles building human orchestration rails from San Francisco."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --paper: #FCF7F0;
+      --paper-2: #F4EDE2;
+      --charcoal: #1C2121;
+      --charcoal-2: #242A2A;
+      --charcoal-3: #2D3434;
+      --cobalt: #2845FF;
+      --cobalt-deep: #1D36DB;
+      --cobalt-soft: rgba(40, 69, 255, 0.10);
+      --ink: #1C2121;
+      --ink-muted: #5A5E5B;
+      --ink-faint: #848883;
+      --paper-muted: #B6B1A8;
+      --paper-faint: #7F8480;
+      --grid-light: rgba(28, 33, 33, 0.09);
+      --grid-dark: rgba(252, 247, 240, 0.09);
+      --grid-blue: rgba(252, 247, 240, 0.16);
+      --border-light: rgba(28, 33, 33, 0.14);
+      --border-dark: rgba(252, 247, 240, 0.15);
+      --danger-soft: rgba(235, 90, 70, 0.14);
+      --danger-ink: #FF8E7E;
+      --ok-soft: rgba(40, 69, 255, 0.18);
+      --ok-ink: #8FA2FF;
+
+      --font-sans: "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-serif: "Newsreader", Georgia, serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --container-max: 1360px;
+      --gutter: clamp(18px, 4vw, 56px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--paper);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--ink);
+      background-color: var(--paper);
+      overflow-x: clip;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* Architectural container + continuous 4-col hairline grid */
+    .shell {
+      position: relative;
+      width: 100%;
+    }
+
+    .grid-backdrop {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .grid-backdrop-inner {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+      height: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .grid-col-line {
+      border-left: 1px solid var(--grid-line, var(--grid-light));
+      height: 100%;
+    }
+
+    .grid-col-line:last-child {
+      border-right: 1px solid var(--grid-line, var(--grid-light));
+    }
+
+    .section-light {
+      background-color: var(--paper);
+      color: var(--ink);
+      --grid-line: var(--grid-light);
+    }
+
+    .section-dark {
+      background-color: var(--charcoal);
+      color: var(--paper);
+      --grid-line: var(--grid-dark);
+    }
+
+    .section-blue {
+      background-color: var(--cobalt);
+      color: var(--paper);
+      --grid-line: var(--grid-blue);
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+    }
+
+    .mono-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(252, 247, 240, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .topbar-inner {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+      height: 64px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      justify-self: start;
+    }
+
+    .brand-mark {
+      font-family: var(--font-serif);
+      font-size: 27px;
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+
+    .brand-tld {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .brand-pill {
+      margin-left: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      border: 1px solid var(--border-light);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      background: var(--paper-2);
+    }
+
+    .pulse-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--cobalt);
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-links a {
+      color: var(--ink-muted);
+      transition: color 0.18s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .menu-trigger {
+      justify-self: end;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 8px 12px;
+      border: 1px solid transparent;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .menu-trigger:hover {
+      border-color: var(--border-light);
+      background-color: var(--paper-2);
+    }
+
+    .asterisk {
+      display: inline-block;
+      font-size: 16px;
+      line-height: 1;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .menu-trigger:hover .asterisk {
+      transform: rotate(90deg);
+    }
+
+    /* Fullscreen Menu Overlay (e2.vc inspired) */
+    .menu-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: var(--charcoal);
+      color: var(--paper);
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      --grid-line: var(--grid-dark);
+    }
+
+    .menu-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .menu-overlay-top {
+      max-width: var(--container-max);
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .menu-overlay-body {
+      flex: 1;
+      max-width: var(--container-max);
+      width: 100%;
+      margin: 0 auto;
+      padding: clamp(32px, 6vw, 72px) var(--gutter);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-content: center;
+      gap: 24px 48px;
+    }
+
+    .menu-big-link {
+      font-size: clamp(36px, 5vw, 68px);
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      color: var(--paper);
+      transition: color 0.18s ease, transform 0.18s ease;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .menu-big-link span {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--paper-faint);
+    }
+
+    .menu-big-link:hover {
+      color: var(--ok-ink);
+      transform: translateX(6px);
+    }
+
+    .menu-overlay-foot {
+      max-width: var(--container-max);
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px var(--gutter);
+      border-top: 1px solid var(--border-dark);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--paper-muted);
+    }
+
+    /* Hero */
+    .hero {
+      padding-top: clamp(44px, 6vw, 84px);
+      padding-bottom: clamp(56px, 7vw, 96px);
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink-muted);
+      margin-bottom: 24px;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: clamp(46px, 8.2vw, 118px);
+      font-weight: 600;
+      line-height: 0.96;
+      letter-spacing: -0.045em;
+      max-width: 14ch;
+    }
+
+    .circled-word {
+      position: relative;
+      display: inline-block;
+      white-space: nowrap;
+      padding: 0 0.04em;
+    }
+
+    .circle-svg {
+      position: absolute;
+      left: -11%;
+      top: -15%;
+      width: 122%;
+      height: 132%;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .circle-path {
+      fill: none;
+      stroke: var(--cobalt);
+      stroke-width: 4.5;
+      stroke-linecap: round;
+      stroke-dasharray: 900;
+      stroke-dashoffset: 900;
+      animation: drawStroke 1.1s 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes drawStroke {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    .hero-subgrid {
+      margin-top: clamp(28px, 4vw, 48px);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .hero-lead {
+      grid-column: 1 / span 2;
+      margin: 0;
+      font-size: clamp(18px, 1.7vw, 22px);
+      line-height: 1.42;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      padding-right: 16px;
+    }
+
+    .hero-actions {
+      grid-column: 3 / span 2;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background-color: var(--ink);
+      color: var(--paper);
+      padding: 13px 20px;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      transition: background-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--cobalt);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid var(--border-light);
+      background-color: var(--paper);
+      color: var(--ink);
+      padding: 13px 18px;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--ink);
+      background-color: var(--paper-2);
+    }
+
+    .audience-split-note {
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+      padding-top: 4px;
+    }
+
+    .audience-split-note a {
+      color: var(--cobalt);
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Candid 4-column editorial photo strip */
+    .candid-strip {
+      margin-top: clamp(44px, 6vw, 72px);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .candid-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--paper);
+      color: var(--paper);
+      border: 1px solid var(--border-light);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .candid-card:nth-child(1) { transform: rotate(-1.2deg); }
+    .candid-card:nth-child(2) { transform: rotate(0.9deg) translateY(14px); }
+    .candid-card:nth-child(3) { transform: rotate(-0.8deg) translateY(4px); }
+    .candid-card:nth-child(4) { transform: rotate(1.3deg) translateY(16px); }
+
+    .candid-card:hover {
+      transform: rotate(0deg) translateY(-4px);
+      z-index: 3;
+    }
+
+    .candid-photo-wrap {
+      position: relative;
+      aspect-ratio: 4 / 4.4;
+      overflow: hidden;
+      background: linear-gradient(135deg, #202736, #141819);
+    }
+
+    .candid-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: contrast(1.04);
+    }
+
+    .candid-tag {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      background-color: rgba(28, 33, 33, 0.9);
+      color: var(--paper);
+      padding: 5px 8px;
+      border: 1px solid rgba(252, 247, 240, 0.16);
+    }
+
+    .candid-caption {
+      flex: 1;
+      padding: 12px 14px;
+      background-color: var(--paper);
+      color: var(--ink);
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    /* Section 2: Thesis on Charcoal */
+    .thesis-section {
+      padding: clamp(72px, 9vw, 124px) 0 clamp(64px, 8vw, 108px);
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .section-eyebrow-dark {
+      color: var(--paper-faint);
+      margin-bottom: 18px;
+      display: block;
+    }
+
+    .dark-display {
+      margin: 0;
+      font-size: clamp(36px, 6vw, 82px);
+      font-weight: 600;
+      line-height: 1.0;
+      letter-spacing: -0.04em;
+      max-width: 16ch;
+    }
+
+    .underlined-word {
+      position: relative;
+      display: inline-block;
+    }
+
+    .underline-svg {
+      position: absolute;
+      left: -2%;
+      bottom: -10px;
+      width: 104%;
+      height: 16px;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .underline-path {
+      fill: none;
+      stroke: var(--cobalt);
+      stroke-width: 5;
+      stroke-linecap: round;
+    }
+
+    .thesis-grid {
+      margin-top: clamp(44px, 5vw, 72px);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--border-dark);
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .thesis-cell {
+      padding: 28px 20px 32px 0;
+    }
+
+    .thesis-cell:not(:first-child) {
+      padding-left: 20px;
+    }
+
+    .thesis-cell h3 {
+      margin: 12px 0 10px;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--paper);
+    }
+
+    .thesis-cell p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--paper-muted);
+    }
+
+    /* Section 3: Self-Selection Filter */
+    .filter-section {
+      padding: clamp(64px, 8vw, 108px) 0;
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .filter-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+
+    .filter-title {
+      margin: 0;
+      font-size: clamp(32px, 4.6vw, 60px);
+      font-weight: 600;
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+      max-width: 16ch;
+    }
+
+    .filter-title em {
+      font-style: normal;
+      color: var(--paper-faint);
+    }
+
+    .segmented {
+      display: inline-flex;
+      border: 1px solid var(--border-dark);
+      background-color: var(--charcoal-2);
+    }
+
+    .segmented button {
+      padding: 9px 14px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--paper-muted);
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .segmented button.active {
+      background-color: var(--paper);
+      color: var(--charcoal);
+    }
+
+    .ledger-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border-top: 1px solid var(--border-dark);
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .ledger-col {
+      padding: 28px 0;
+    }
+
+    .ledger-col-left {
+      padding-right: 28px;
+      border-right: 1px solid var(--border-dark);
+    }
+
+    .ledger-col-right {
+      padding-left: 28px;
+    }
+
+    .ledger-col.dimmed {
+      opacity: 0.3;
+      transition: opacity 0.2s ease;
+    }
+
+    .ledger-badge {
+      display: inline-block;
+      padding: 5px 10px;
+      margin-bottom: 20px;
+    }
+
+    .ledger-badge-yes {
+      background-color: var(--ok-soft);
+      color: var(--ok-ink);
+      border: 1px solid rgba(143, 162, 255, 0.35);
+    }
+
+    .ledger-badge-no {
+      background-color: var(--danger-soft);
+      color: var(--danger-ink);
+      border: 1px solid rgba(255, 142, 126, 0.35);
+    }
+
+    .ledger-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .ledger-item {
+      padding-top: 16px;
+      border-top: 1px solid rgba(252, 247, 240, 0.08);
+    }
+
+    .ledger-item:first-child {
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    .ledger-item strong {
+      display: block;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+      color: var(--paper);
+    }
+
+    .ledger-item p {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--paper-muted);
+    }
+
+    /* Section 4: Verticals (e2.vc staggered proof cards) */
+    .verticals-section {
+      padding: clamp(64px, 8vw, 112px) 0 clamp(80px, 10vw, 136px);
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .verticals-intro {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      align-items: end;
+      margin-bottom: clamp(44px, 6vw, 72px);
+    }
+
+    .verticals-intro h2 {
+      grid-column: 1 / span 2;
+      margin: 0;
+      font-size: clamp(32px, 4.6vw, 60px);
+      font-weight: 600;
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+    }
+
+    .verticals-intro p {
+      grid-column: 3 / span 2;
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--paper-muted);
+    }
+
+    .staggered-cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: clamp(36px, 5vw, 64px) clamp(24px, 4vw, 56px);
+      align-items: start;
+    }
+
+    .proof-card {
+      position: relative;
+    }
+
+    .proof-card:nth-child(even) {
+      margin-top: clamp(36px, 6vw, 84px);
+    }
+
+    .proof-media {
+      position: relative;
+      aspect-ratio: 16 / 10.5;
+      background-color: var(--charcoal-2);
+      overflow: hidden;
+    }
+
+    .proof-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .proof-card:hover .proof-media img {
+      transform: scale(1.03);
+    }
+
+    .proof-tags {
+      position: absolute;
+      inset: auto 12px 12px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      pointer-events: none;
+    }
+
+    .proof-pill {
+      background-color: rgba(28, 33, 33, 0.92);
+      color: var(--paper);
+      padding: 6px 10px;
+      border: 1px solid rgba(252, 247, 240, 0.16);
+    }
+
+    .proof-body {
+      padding-top: 16px;
+    }
+
+    .proof-title {
+      margin: 0 0 8px;
+      font-size: clamp(20px, 2vw, 25px);
+      font-weight: 500;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: var(--paper);
+    }
+
+    .proof-desc {
+      margin: 0 0 12px;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--paper-muted);
+    }
+
+    .proof-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ok-ink);
+      padding: 6px 0;
+    }
+
+    .proof-detail {
+      margin-top: 10px;
+      padding: 12px 14px;
+      background-color: var(--charcoal-2);
+      border-left: 2px solid var(--cobalt);
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--paper);
+      display: none;
+    }
+
+    .proof-detail.open {
+      display: block;
+    }
+
+    /* Section 5: Founders & How Hiring Works (Light Paper) */
+    .founders-section {
+      padding: clamp(72px, 9vw, 120px) 0;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .founders-header {
+      margin-bottom: clamp(32px, 4vw, 52px);
+    }
+
+    .founders-header h2 {
+      margin: 10px 0 0;
+      font-size: clamp(32px, 4.6vw, 60px);
+      font-weight: 600;
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+      max-width: 18ch;
+    }
+
+    .founders-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .founder-card {
+      padding: 32px 0;
+    }
+
+    .founder-card:first-child {
+      padding-right: 32px;
+      border-right: 1px solid var(--border-light);
+    }
+
+    .founder-card:last-child {
+      padding-left: 32px;
+    }
+
+    .founder-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .founder-name {
+      margin: 0;
+      font-size: clamp(24px, 2.5vw, 32px);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+    }
+
+    .founder-role {
+      color: var(--cobalt);
+    }
+
+    .founder-bio {
+      margin: 0 0 18px;
+      font-size: 15.5px;
+      line-height: 1.58;
+      color: var(--ink-muted);
+    }
+
+    .founder-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 2px;
+    }
+
+    .founder-link:hover {
+      color: var(--cobalt);
+      border-color: var(--cobalt);
+    }
+
+    .process-strip {
+      margin-top: clamp(48px, 6vw, 80px);
+    }
+
+    .process-grid {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .process-step {
+      padding: 24px 20px 26px 0;
+    }
+
+    .process-step:not(:first-child) {
+      padding-left: 20px;
+      border-left: 1px solid var(--border-light);
+    }
+
+    .process-step h3 {
+      margin: 10px 0 8px;
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .process-step p {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+
+    /* Section 6: Open Roles */
+    .roles-section {
+      padding: clamp(64px, 8vw, 112px) 0 clamp(84px, 10vw, 128px);
+      border-top: 1px solid var(--border-light);
+    }
+
+    .roles-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .roles-head h2 {
+      margin: 10px 0 0;
+      font-size: clamp(32px, 4.8vw, 62px);
+      font-weight: 600;
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+    }
+
+    .role-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .role-chip {
+      padding: 8px 12px;
+      border: 1px solid var(--border-light);
+      background-color: var(--paper);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      transition: all 0.16s ease;
+    }
+
+    .role-chip:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .role-chip.active {
+      background-color: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+
+    .roles-table {
+      border-top: 1px solid var(--ink);
+    }
+
+    .role-row {
+      border-bottom: 1px solid var(--border-light);
+      transition: background-color 0.16s ease;
+    }
+
+    .role-row:hover {
+      background-color: rgba(40, 69, 255, 0.03);
+    }
+
+    .role-summary {
+      width: 100%;
+      text-align: left;
+      padding: 22px 0;
+      display: grid;
+      grid-template-columns: 2fr 1.1fr 1.2fr auto;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .role-name {
+      font-size: clamp(19px, 2vw, 24px);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .role-field {
+      color: var(--ink-muted);
+    }
+
+    .role-meta {
+      color: var(--ink);
+    }
+
+    .role-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cobalt);
+    }
+
+    .role-panel {
+      display: none;
+      padding: 0 0 24px;
+      grid-template-columns: 2fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .role-row.open .role-panel {
+      display: grid;
+    }
+
+    .role-desc {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.58;
+      color: var(--ink-muted);
+      max-width: 62ch;
+    }
+
+    .role-proof-box {
+      padding: 14px 16px;
+      background-color: var(--paper-2);
+      border: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .role-proof-box p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.48;
+      color: var(--ink);
+    }
+
+    .apply-btn {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--cobalt);
+      color: var(--paper);
+      padding: 9px 14px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: background-color 0.16s ease;
+    }
+
+    .apply-btn:hover {
+      background-color: var(--ink);
+    }
+
+    .network-callout {
+      margin-top: 32px;
+      padding: 20px 24px;
+      background-color: var(--paper-2);
+      border: 1px solid var(--border-light);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .network-callout p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    .network-callout strong {
+      font-weight: 600;
+    }
+
+    /* Cobalt Footer (e2.vc anchor) */
+    .footer-section {
+      padding-top: clamp(56px, 7vw, 84px);
+      overflow: hidden;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px 24px;
+      padding-bottom: clamp(48px, 7vw, 84px);
+    }
+
+    .footer-clocks {
+      grid-column: 1 / span 2;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .clock-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .clock-city {
+      color: var(--paper);
+      font-weight: 500;
+    }
+
+    .clock-time {
+      color: rgba(252, 247, 240, 0.72);
+    }
+
+    .footer-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-col-title {
+      color: rgba(252, 247, 240, 0.65);
+      margin-bottom: 4px;
+    }
+
+    .footer-col a {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--paper);
+      transition: opacity 0.16s ease;
+    }
+
+    .footer-col a:hover {
+      opacity: 0.7;
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--grid-blue);
+    }
+
+    .footer-copy {
+      padding-bottom: 18px;
+      color: rgba(252, 247, 240, 0.78);
+    }
+
+    .footer-giant-mark {
+      font-size: clamp(88px, 16vw, 220px);
+      font-weight: 700;
+      letter-spacing: -0.055em;
+      line-height: 0.72;
+      color: var(--paper);
+      user-select: none;
+      margin-bottom: -0.06em;
+    }
+
+    .footer-giant-mark .serif-8x {
+      font-family: var(--font-serif);
+      font-weight: 600;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 960px) {
+      .nav-links {
+        display: none;
+      }
+      .topbar-inner {
+        grid-template-columns: 1fr auto;
+      }
+      .hero-subgrid,
+      .thesis-grid,
+      .verticals-intro,
+      .footer-top {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .hero-lead,
+      .hero-actions,
+      .verticals-intro h2,
+      .verticals-intro p,
+      .footer-clocks {
+        grid-column: 1 / -1;
+      }
+      .candid-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .thesis-cell:not(:first-child) {
+        padding-left: 0;
+      }
+      .thesis-cell:nth-child(even) {
+        padding-left: 16px;
+      }
+      .process-grid {
+        grid-template-columns: 1fr;
+      }
+      .process-step:not(:first-child) {
+        padding-left: 0;
+        border-left: 0;
+        border-top: 1px solid var(--border-light);
+      }
+      .role-summary {
+        grid-template-columns: 1fr auto;
+      }
+      .role-field,
+      .role-meta {
+        grid-column: 1 / 2;
+      }
+      .role-action {
+        grid-column: 2 / 3;
+        grid-row: 1 / 2;
+      }
+      .role-panel {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .grid-backdrop-inner {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .grid-col-line:nth-child(3),
+      .grid-col-line:nth-child(4) {
+        display: none;
+      }
+      .brand-pill {
+        display: none;
+      }
+      .candid-strip {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      .candid-card:nth-child(n) {
+        transform: none;
+      }
+      .candid-caption {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 4px;
+      }
+      .ledger-grid,
+      .founders-grid,
+      .staggered-cards,
+      .thesis-grid {
+        grid-template-columns: 1fr;
+      }
+      .thesis-cell:nth-child(even) {
+        padding-left: 0;
+      }
+      .thesis-cell {
+        border-bottom: 1px solid var(--border-dark);
+      }
+      .thesis-cell:last-child {
+        border-bottom: 0;
+      }
+      .ledger-col-left {
+        padding-right: 0;
+        border-right: 0;
+        border-bottom: 1px solid var(--border-dark);
+      }
+      .ledger-col-right {
+        padding-left: 0;
+      }
+      .proof-card:nth-child(even) {
+        margin-top: 0;
+      }
+      .founder-card:first-child {
+        padding-right: 0;
+        border-right: 0;
+        border-bottom: 1px solid var(--border-light);
+      }
+      .founder-card:last-child {
+        padding-left: 0;
+      }
+      .menu-overlay-body {
+        grid-template-columns: 1fr;
+      }
+      .footer-top {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Architectural Topbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand" aria-label="8x.life home">
+        <span class="brand-mark">8x</span>
+        <span class="brand-tld">.life</span>
+        <span class="brand-pill"><span class="pulse-dot"></span>Hiring · SF &amp; Remote</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#thesis">thesis</a>
+        <a href="#filter">self-select</a>
+        <a href="#verticals">verticals</a>
+        <a href="#founders">founders</a>
+        <a href="#roles">open roles (6)</a>
+      </nav>
+
+      <button class="menu-trigger" id="menuOpenBtn" aria-expanded="false" aria-controls="menuOverlay">
+        MENU <span class="asterisk" aria-hidden="true">✳</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Fullscreen e2.vc-style Charcoal Menu Overlay -->
+  <div class="menu-overlay shell" id="menuOverlay" role="dialog" aria-modal="true" aria-label="Site navigation">
+    <div class="grid-backdrop" aria-hidden="true">
+      <div class="grid-backdrop-inner">
+        <div class="grid-col-line"></div>
+        <div class="grid-col-line"></div>
+        <div class="grid-col-line"></div>
+        <div class="grid-col-line"></div>
+      </div>
+    </div>
+    <div class="menu-overlay-top">
+      <span class="brand">
+        <span class="brand-mark" style="color: var(--paper);">8x</span>
+        <span class="brand-tld" style="color: var(--paper-muted);">.life</span>
+      </span>
+      <button class="menu-trigger" id="menuCloseBtn" style="color: var(--paper);">
+        CLOSE <span class="asterisk" aria-hidden="true">×</span>
+      </button>
+    </div>
+    <div class="menu-overlay-body">
+      <a href="#thesis" class="menu-big-link"><span>01</span>thesis</a>
+      <a href="#filter" class="menu-big-link"><span>02</span>self-select</a>
+      <a href="#verticals" class="menu-big-link"><span>03</span>verticals</a>
+      <a href="#founders" class="menu-big-link"><span>04</span>founders</a>
+      <a href="#roles" class="menu-big-link"><span>05</span>open roles</a>
+      <a href="https://www.8x.careers/join" target="_blank" rel="noopener" class="menu-big-link"><span>↗</span>8x.careers</a>
+    </div>
+    <div class="menu-overlay-foot mono-tag">
+      <span>NO CV REQUIREMENTS · PRACTICAL ASSIGNMENT ON SUBMIT</span>
+      <span>REMOTE-FIRST, BUILT FROM SAN FRANCISCO</span>
+    </div>
+  </div>
+
+  <!-- HERO (Warm Paper #FCF7F0) -->
+  <main id="top">
+    <section class="shell section-light hero">
+      <div class="grid-backdrop" aria-hidden="true">
+        <div class="grid-backdrop-inner">
+          <div class="grid-col-line"></div>
+          <div class="grid-col-line"></div>
+          <div class="grid-col-line"></div>
+          <div class="grid-col-line"></div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="hero-eyebrow mono-tag">
+          <span>LIFE AT 8X</span>
+          <span>·</span>
+          <span>CORE TEAM &amp; BUILDERS</span>
+          <span>·</span>
+          <span>SF + REMOTE-FIRST</span>
+        </div>
+
+        <h1 class="hero-title">
+          we don’t hire resumes. we hire
+          <span class="circled-word">
+            proof
+            <svg class="circle-svg" viewBox="0 0 320 140" preserveAspectRatio="none" aria-hidden="true">
+              <path
+                class="circle-path"
+                d="M28,74 C24,32 108,14 178,16 C252,18 302,42 298,74 C294,108 214,126 146,124 C74,122 14,100 22,64 C28,38 92,24 158,22"
+              />
+            </svg>
+          </span>
+        </h1>
+
+        <div class="hero-subgrid">
+          <p class="hero-lead">
+            8x builds the software, evaluation rails, and payout systems orchestrating 250,000+ humans across 50+ countries. This site is for the small core team building the machine—not a sales deck for clients.
+          </p>
+
+          <div class="hero-actions">
+            <div class="cta-row">
+              <a href="#roles" class="btn-primary">See 6 open roles ↓</a>
+              <a href="#filter" class="btn-secondary">Check if you’d hate it here ↓</a>
+            </div>
+            <div class="audience-split-note">
+              Looking to earn as a creator, cold caller, or scout instead of joining the core team?
+              <a href="https://www.8x.careers/join" target="_blank" rel="noopener">Explore Earn with 8x on 8x.careers →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Candid 4-column editorial photo strip -->
+        <div class="candid-strip" aria-label="Inside the four 8x verticals">
+          <article class="candid-card">
+            <div class="candid-photo-wrap">
+              <img
+                src="https://8x.life/life/verticals/social-2560.webp"
+                alt="A creator talking to a phone on a ring light at dusk"
+                loading="eager"
+              />
+              <span class="candid-tag mono-tag">01 · 8X SOCIAL</span>
+            </div>
+            <div class="candid-caption">
+              <span>250k+ creators, $0 ad spend</span>
+              <span class="mono-tag">TIKTOK/IG/YT</span>
+            </div>
+          </article>
+
+          <article class="candid-card">
+            <div class="candid-photo-wrap">
+              <img
+                src="https://8x.life/life/verticals/business-2560.webp"
+                alt="A B2B speaker making a point under stage light"
+                loading="eager"
+              />
+              <span class="candid-tag mono-tag">02 · 8X BUSINESS</span>
+            </div>
+            <div class="candid-caption">
+              <span>Vetted B2B voices buyers trust</span>
+              <span class="mono-tag">LINKEDIN</span>
+            </div>
+          </article>
+
+          <article class="candid-card">
+            <div class="candid-photo-wrap">
+              <img
+                src="https://8x.life/life/verticals/sales-2560.webp"
+                alt="A sales specialist in a headset laughing on a live call"
+                loading="eager"
+              />
+              <span class="candid-tag mono-tag">03 · 8X SALES</span>
+            </div>
+            <div class="candid-caption">
+              <span>Live coaching, paid per meeting</span>
+              <span class="mono-tag">OUTBOUND</span>
+            </div>
+          </article>
+
+          <article class="candid-card">
+            <div class="candid-photo-wrap">
+              <img
+                src="https://8x.life/life/verticals/hiring-2560.webp"
+                alt="A candidate walking into an office smiling"
+                loading="eager"
+              />
+              <span class="candid-tag mono-tag">04 · 8X HIRING</span>
+            </div>
+            <div class="candid-caption">
+              <span>Instant task on apply, zero CVs</span>
+              <span class="mono-tag">EVIDENCE</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: THESIS ON CHARCOAL (#1C2121) -->
+    <section id="thesis" class="shell section-dark thesis-section">
+      <div class="grid-backdrop" aria-hidden="true">
+        <div class="grid-backdrop-inner">
+          <div class="grid-col-line"></div>
+          <div class="grid-col-line"></div>
+          <div class="grid-col-line"></div>
+          <div class="grid-col-line"></div>
+        </div>
+      </div>
+
+      <div class="container">
+        <span class="mono-tag section-eyebrow-dark">01 / WHAT WE ACTUALLY BELIEVE</span>
+        <h2 class="dark-display">
+          the thesis,
+          <span class="underlined-word">
+            in plain english
+            <svg class="underline-svg" viewBox="0 0 420 20" preserveAspectRatio="none" aria-hidden="true">
+              <path class="underline-path" d="M4,12 C120,6 280,15 416,9" />
+            </svg>
+          </span>
+        </h2>
+
+        <div class="thesis-grid">
+          <div class="thesis-cell">
+            <span class="mono-tag" style="color: var(--ok-ink);">01 · DISTRIBUTION &gt; CODE</span>
+            <h3>Anyone can build now. Distribution is the bottleneck.</h3>
+            <p>
+              Software got cheap. Getting real human attention, earning buyer trust, and booking qualified conversations did not. The human in the loop is now the scarcest asset.
+            </p>
+          </div>
+
+          <div class="thesis-cell">
+            <span class="mono-tag" style="color: var(--ok-ink);">02 · ONE METRIC PER VERTICAL</span>
+            <h3>No departments. Verticals with one honest number.</h3>
+            <p>
+              Each vertical is run by a lead obsessed with the output a single human creates—virality potential in Social, qualified meetings booked in Sales, shipped proof in Hiring.
+            </p>
+          </div>
+
+          <div class="thesis-cell">
+            <span class="mono-tag" style="color: var(--ok-ink);">03 · INHERITED RAILS</span>
+            <h3>Every new product starts ahead of the last one.</h3>
+            <p>
+              Sourcing, vetting, scoring, live feedback, and payouts are shared infrastructure. Launching a new vertical means compounding what already works instead of starting at zero.
+            </p>
+          </div>
+
+          <div class="thesis-cell">
+            <span class="mono-tag" style="color: var(--ok-ink);">04 · CORE TEAM VS. NETWORK</span>
+            <h3>Small builder core. Quarter-million network.</h3>
+            <p>
+              250k+ creators, callers, and specialists run through our products. You’re joining the compact team designing, automating, and scaling the orchestration engine itself.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: SELF-SELECTION FILTER (#1C2121) -->
+    <section id="filter" class="shell section-dark filter-section">
+      <div class="grid-backdrop" aria-hidden="true">
+        <div class="grid-backdrop-inner">
+          <div class="grid-col-line"></div>
+          <div class="grid-col-line"></div>
+          <div class="grid-col-line"></div>
+          <div class="grid-col-line"></div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="filter-header">
+          <div>
+            <span class="mono-tag section-eyebrow-dark">02 / SELF-SELECTION FILTER</span>
+            <h2 class="filter-title">
+              built for high-agency owners. <em>exhausting for everyone else.</em>
+            </h2>
+          </div>
+
+          <div class="segmented" role="group" aria-label="Filter culture criteria">
+            <button type="button" class="active" data-filter="both">Show both</button>
+            <button type="button" data-filter="stay">Stay if</button>
+            <button type="button" data-filter="leave">Self-select out</button>
+          </div>
+        </div>
+
+        <div class="ledger-grid">
+          <div class="ledger-col ledger-col-left" id="colStay">
+            <span class="mono-tag ledger-badge ledger-badge-yes">STAY IF THIS SOUNDS LIKE YOU</span>
+            <ul class="ledger-list">
+              <li class="ledger-item">
+                <strong>You’d rather submit a practical task than polish a PDF.</strong>
+                <p>Applying immediately issues a real assignment. Your shipped products, reply rates, accounts, or numbers speak louder than where you went to school.</p>
+              </li>
+              <li class="ledger-item">
+                <strong>You want a vertical or market, not a Jira queue.</strong>
+                <p>From Intrapreneur (“research to revenue”) to Market Lead (“pick the vertical, build the playbook, land the first clients”), you own outcomes end to end.</p>
+              </li>
+              <li class="ledger-item">
+                <strong>You refuse to ship AI-sounding filler.</strong>
+                <p>Even while building AI-era systems, our bar is relentlessly human: write like yourself, show real thinking, and kill generic corporate slop on sight.</p>
+              </li>
+              <li class="ledger-item">
+                <strong>You like clear scoreboards and fast feedback.</strong>
+                <p>1-month paid trials on market leads, tight direct loops with the founders, and zero ambiguity about what winning looks like.</p>
+              </li>
+            </ul>
+          </div>
+
+          <div class="ledger-col ledger-col-right" id="colLeave">
+            <span class="mono-tag ledger-badge ledger-badge-no">SELF-SELECT OUT IF YOU NEED THIS</span>
+            <ul class="ledger-list">
+              <li class="ledger-item">
+                <strong>Alignment meetings before anyone tries anything.</strong>
+                <p>If you need consensus decks, three layers of sign-off, and quarterly roadmaps before taking a swing, you will hate Tuesday morning here.</p>
+              </li>
+              <li class="ledger-item">
+                <strong>A prestigious title to borrow authority from.</strong>
+                <p>There is no big-company ladder or middle-management buffer. A fancy past title carries zero weight if your practical work is weak.</p>
+              </li>
+              <li class="ledger-item">
+                <strong>Cleanly separated “strategy” vs. “dirty execution.”</strong>
+                <p>Market Leads land the first clients themselves. Ghostwriters track trends the hour they happen. Everyone touches the real surface.</p>
+              </li>
+              <li class="ledger-item">
+                <strong>Letting ChatGPT write your application.</strong>
+                <p>Our job descriptions literally say “show us your numbers and your thinking, not AI’s.” If you automate the human signal out of your work, don’t apply.</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: WHAT HAS ACTUALLY BEEN BUILT (Staggered e2.vc Proof Cards) -->
+    <section id="verticals" class="shell section-dark verticals-section">
+      <div class="grid-backdrop" aria-hidden="true">
+        <div class="grid-backdrop-inner">
+          <div class="grid-col-line"></div>
+          <div class="grid-col-line"></div>
+          <div class="grid-col-line"></div>
+          <div class="grid-col-line"></div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="verticals-intro">
+          <div>
+            <span class="mono-tag section-eyebrow-dark">03 / WHAT HAS BEEN BUILT</span>
+            <h2>four verticals, one shared engine</h2>
+          </div>
+          <p>
+            Instead of vague “orchestration” slogans, here are the actual products and operating loops you’ll design, engineer, sell, and scale if you join 8x.
+          </p>
+        </div>
+
+        <div class="staggered-cards">
+          <article class="proof-card">
+            <div class="proof-media">
+              <img
+                src="https://8x.life/life/verticals/social-2560.webp"
+                alt="8x Social organic creator filming video"
+                loading="lazy"
+              />
+              <div class="proof-tags">
+                <span class="proof-pill mono-tag">8X SOCIAL</span>
+                <span class="proof-pill mono-tag">250K+ CREATORS · 50 COUNTRIES</span>
+              </div>
+            </div>
+            <div class="proof-body">
+              <h3 class="proof-title">Organic short-form video at scale, with zero ad spend</h3>
+              <p class="proof-desc">
+                A managed creator network producing native TikTok, Instagram, and YouTube campaigns for consumer brands—evaluated on virality potential, not media buy.
+              </p>
+              <button type="button" class="proof-toggle" aria-expanded="false">
+                What the core team builds here +
+              </button>
+              <div class="proof-detail">
+                Creator discovery &amp; sourcing sprints, brief-to-post QA automation, virality scoring models, and global micro-payout rails across 50+ countries.
+              </div>
+            </div>
+          </article>
+
+          <article class="proof-card">
+            <div class="proof-media">
+              <img
+                src="https://8x.life/life/verticals/business-2560.webp"
+                alt="8x Business B2B voice speaking on stage"
+                loading="lazy"
+              />
+              <div class="proof-tags">
+                <span class="proof-pill mono-tag">8X BUSINESS</span>
+                <span class="proof-pill mono-tag">B2B · LINKEDIN DEMAND</span>
+              </div>
+            </div>
+            <div class="proof-body">
+              <h3 class="proof-title">Voices buyers already trust, tracked from post to closed deal</h3>
+              <p class="proof-desc">
+                A B2B creator marketplace where companies brief vetted LinkedIn operators and follow attribution from impressions straight through to pipeline.
+              </p>
+              <button type="button" class="proof-toggle" aria-expanded="false">
+                What the core team builds here +
+              </button>
+              <div class="proof-detail">
+                Operator vetting, brand-to-creator matching, ghostwriting &amp; editorial quality loops, and B2B deal attribution analytics.
+              </div>
+            </div>
+          </article>
+
+          <article class="proof-card">
+            <div class="proof-media">
+              <img
+                src="https://8x.life/life/verticals/sales-2560.webp"
+                alt="8x Sales rep smiling during a live outbound call"
+                loading="lazy"
+              />
+              <div class="proof-tags">
+                <span class="proof-pill mono-tag">8X SALES</span>
+                <span class="proof-pill mono-tag">LIVE COACHING · PER BOOKING</span>
+              </div>
+            </div>
+            <div class="proof-body">
+              <h3 class="proof-title">A remote sales floor paid per qualified meeting</h3>
+              <p class="proof-desc">
+                Callers learn on real outbound calls with live coaching and earn per booking and qualified meeting—paired with high-volume in-house email infrastructure.
+              </p>
+              <button type="button" class="proof-toggle" aria-expanded="false">
+                What the core team builds here +
+              </button>
+              <div class="proof-detail">
+                In-house sending infrastructure (thousands of emails/day), real-time call coaching tooling, qualification verification, and performance-based payout logic.
+              </div>
+            </div>
+          </article>
+
+          <article class="proof-card">
+            <div class="proof-media">
+              <img
+                src="https://8x.life/life/verticals/hiring-2560.webp"
+                alt="8x Hiring candidate arriving ready for work"
+                loading="lazy"
+              />
+              <div class="proof-tags">
+                <span class="proof-pill mono-tag">8X HIRING &amp; RESEARCH</span>
+                <span class="proof-pill mono-tag">EVIDENCE-FIRST · AI INTERVIEWS</span>
+              </div>
+            </div>
+            <div class="proof-body">
+              <h3 class="proof-title">Evidence-first hiring &amp; parallel AI-moderated research</h3>
+              <p class="proof-desc">
+                Candidates get practical assignments the second they submit—no CVs. Meanwhile, 8x Research runs hundreds of 1:1 interviews in parallel into ranked themes.
+              </p>
+              <button type="button" class="proof-toggle" aria-expanded="false">
+                What the core team builds here +
+              </button>
+              <div class="proof-detail">
+                Automated assignment issuance &amp; scoring, portfolio verification, referral loops, and parallel conversational research synthesis.
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: FOUNDERS & HOW HIRING WORKS (Warm Paper #FCF7F0) -->
+    <section id="founders" class="shell section-light founders-section">
+      <div class="grid-backdrop" aria-hidden="true">
+        <div class="grid-backdrop-inner">
+          <div class="grid-col-line"></div>
+          <div class="grid-col-line"></div>
+          <div class="grid-col-line"></div>
+          <div class="grid-col-line"></div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="founders-header">
+          <span class="mono-tag" style="color: var(--ink-muted);">04 / WHO YOU WORK WITH</span>
+          <h2>founded at Entrepreneur First, building out of San Francisco</h2>
+        </div>
+
+        <div class="founders-grid">
+          <article class="founder-card">
+            <div class="founder-top">
+              <h3 class="founder-name">Jaka Bavdek</h3>
+              <span class="mono-tag founder-role">CO-FOUNDER, CEO</span>
+            </div>
+            <p class="founder-bio">
+              Originally from Slovenia; lived in London, Singapore, India, and Berlin, and earned his master’s in London. Started his first company at 17—one early venture became a market leader in Slovenia—and founded Epistemy and e-Matura before 8x.
+            </p>
+            <a href="https://jakabavdek.com/" target="_blank" rel="noopener" class="founder-link">
+              jakabavdek.com ↗
+            </a>
+          </article>
+
+          <article class="founder-card">
+            <div class="founder-top">
+              <h3 class="founder-name">Theo Bui</h3>
+              <span class="mono-tag founder-role">CO-FOUNDER, CTO</span>
+            </div>
+            <p class="founder-bio">
+              French-American, based in San Francisco. Built robotic arms, software systems, and ride-sharing apps before teaming up with Jaka at Entrepreneur First over a shared conviction: in the AI era, distribution is the single most valuable thing a company owns.
+            </p>
+            <a href="https://www.theobui.com/" target="_blank" rel="noopener" class="founder-link">
+              theobui.com ↗
+            </a>
+          </article>
+        </div>
+
+        <div class="process-strip">
+          <span class="mono-tag" style="color: var(--ink-muted);">05 / WHAT HAPPENS WHEN YOU APPLY</span>
+          <div class="process-grid">
+            <div class="process-step">
+              <span class="mono-tag" style="color: var(--cobalt);">STEP 01 · ZERO CV FILTER</span>
+              <h3>Show proof, not formatting</h3>
+              <p>Apply on 8x.careers without uploading a resume. Link real accounts, shipped products, or outbound numbers you personally own.</p>
+            </div>
+            <div class="process-step">
+              <span class="mono-tag" style="color: var(--cobalt);">STEP 02 · INSTANT TASK</span>
+              <h3>Practical assignment immediately</h3>
+              <p>The moment you submit, the role’s practical assignment is issued. No multi-week HR black hole before you get to show what you can do.</p>
+            </div>
+            <div class="process-step">
+              <span class="mono-tag" style="color: var(--cobalt);">STEP 03 · TRIAL OR OFFER</span>
+              <h3>Real work with the team</h3>
+              <p>Roles like Market Lead begin with a 1-month paid trial; SF and core remote roles move straight from practical proof to working with Jaka &amp; Theo.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: OPEN ROLES (Warm Paper #FCF7F0) -->
+    <section id="roles" class="shell section-light roles-section">
+      <div class="grid-backdrop" aria-hidden="true">
+        <div class="grid-backdrop-inner">
+          <div class="grid-col-line"></div>
+          <div class="grid-col-line"></div>
+          <div class="grid-col-line"></div>
+          <div class="grid-col-line"></div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="roles-head">
+          <div>
+            <span class="mono-tag" style="color: var(--ink-muted);">06 / OPEN ROLES AT 8X CORE</span>
+            <h2>ready to show your work?</h2>
+          </div>
+
+          <div class="role-filters" role="group" aria-label="Filter open roles by field">
+            <button type="button" class="role-chip active" data-cat="all">All (6)</button>
+            <button type="button" class="role-chip" data-cat="Design">Design</button>
+            <button type="button" class="role-chip" data-cat="Sales">Sales</button>
+            <button type="button" class="role-chip" data-cat="Marketing & creative">Marketing &amp; creative</button>
+            <button type="button" class="role-chip" data-cat="Operations">Operations</button>
+          </div>
+        </div>
+
+        <div class="roles-table" id="rolesTable">
+          <article class="role-row open" data-cat="Design">
+            <button type="button" class="role-summary" aria-expanded="true">
+              <span class="role-name">Product Designer</span>
+              <span class="role-field mono-tag">DESIGN</span>
+              <span class="role-meta mono-tag">SF OR REMOTE · FULL-TIME</span>
+              <span class="role-action">DETAILS −</span>
+            </button>
+            <div class="role-panel">
+              <p class="role-desc">
+                Design every product we ship across all four 8x verticals—from creator workflows and B2B marketplaces to live sales coaching tools and evidence-first hiring flows.
+              </p>
+              <div class="role-proof-box">
+                <span class="mono-tag" style="color: var(--cobalt);">WHAT CLEARS THE BAR</span>
+                <p>Live shipped products, crisp UX judgment across complex two-sided workflows, and zero tolerance for decorative fluff.</p>
+                <a href="https://www.8x.careers/join" target="_blank" rel="noopener" class="apply-btn">Apply &amp; get task ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="role-row" data-cat="Sales">
+            <button type="button" class="role-summary" aria-expanded="false">
+              <span class="role-name">Intrapreneur</span>
+              <span class="role-field mono-tag">SALES</span>
+              <span class="role-meta mono-tag">SF OR REMOTE · FULL-TIME</span>
+              <span class="role-action">DETAILS +</span>
+            </button>
+            <div class="role-panel">
+              <p class="role-desc">
+                Lead a project from research to revenue. Spot the commercial wedge, validate it directly with buyers, and build repeatable revenue around it.
+              </p>
+              <div class="role-proof-box">
+                <span class="mono-tag" style="color: var(--cobalt);">WHAT CLEARS THE BAR</span>
+                <p>Evidence of taking something ambiguous from zero to paying customers without waiting for a playbook to be handed to you.</p>
+                <a href="https://www.8x.careers/join" target="_blank" rel="noopener" class="apply-btn">Apply &amp; get task ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="role-row" data-cat="Marketing & creative">
+            <button type="button" class="role-summary" aria-expanded="false">
+              <span class="role-name">Market Lead</span>
+              <span class="role-field mono-tag">MARKETING &amp; CREATIVE</span>
+              <span class="role-meta mono-tag">REMOTE (HOME MARKET) · 25H/WK</span>
+              <span class="role-action">DETAILS +</span>
+            </button>
+            <div class="role-panel">
+              <p class="role-desc">
+                Lead 8x in your country. Pick the vertical with the highest potential where you live, build the local playbook, land the first clients yourself, then go horizontal. 1-month trial, native speaker, no CV requirements.
+              </p>
+              <div class="role-proof-box">
+                <span class="mono-tag" style="color: var(--cobalt);">WHAT CLEARS THE BAR</span>
+                <p>Show us your numbers and your thinking—not AI’s. Deep local intuition plus willingness to close the first deals personally.</p>
+                <a href="https://www.8x.careers/join" target="_blank" rel="noopener" class="apply-btn">Apply &amp; get task ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="role-row" data-cat="Marketing & creative">
+            <button type="button" class="role-summary" aria-expanded="false">
+              <span class="role-name">Outbound Email Specialist</span>
+              <span class="role-field mono-tag">MARKETING &amp; CREATIVE</span>
+              <span class="role-meta mono-tag">REMOTE · 25H/WK</span>
+              <span class="role-action">DETAILS +</span>
+            </button>
+            <div class="role-panel">
+              <p class="role-desc">
+                Sit across every vertical team at 8x and drive outbound revenue via email in-house—thousands of emails/day on our own sending infrastructure, each vertical with its own buyer, angle, and sequence.
+              </p>
+              <div class="role-proof-box">
+                <span class="mono-tag" style="color: var(--cobalt);">WHAT CLEARS THE BAR</span>
+                <p>No CV requirements. Show us cold emails that actually got answered, with the real reply and conversion numbers behind them.</p>
+                <a href="https://www.8x.careers/join" target="_blank" rel="noopener" class="apply-btn">Apply &amp; get task ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="role-row" data-cat="Operations">
+            <button type="button" class="role-summary" aria-expanded="false">
+              <span class="role-name">Account Manager – Reddit</span>
+              <span class="role-field mono-tag">OPERATIONS</span>
+              <span class="role-meta mono-tag">REMOTE · FULL-TIME</span>
+              <span class="role-action">DETAILS +</span>
+            </button>
+            <div class="role-panel">
+              <p class="role-desc">
+                Own Reddit campaigns day to day: write and schedule posts, run branded subreddits, manage our community of vetted Redditors, and drive real conversations that never read like an ad.
+              </p>
+              <div class="role-proof-box">
+                <span class="mono-tag" style="color: var(--cobalt);">WHAT CLEARS THE BAR</span>
+                <p>No CV requirements. You live on Reddit already—show us your real account and pitch yourself on video.</p>
+                <a href="https://www.8x.careers/join" target="_blank" rel="noopener" class="apply-btn">Apply &amp; get task ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="role-row" data-cat="Marketing & creative">
+            <button type="button" class="role-summary" aria-expanded="false">
+              <span class="role-name">X Ghostwriter</span>
+              <span class="role-field mono-tag">MARKETING &amp; CREATIVE</span>
+              <span class="role-meta mono-tag">REMOTE</span>
+              <span class="role-action">DETAILS +</span>
+            </button>
+            <div class="role-panel">
+              <p class="role-desc">
+                Write on X for founders to grow their following among other founders and investors—posts that sound genuinely like them, go deep on their industry, catch trends the hour they happen, and are actually funny.
+              </p>
+              <div class="role-proof-box">
+                <span class="mono-tag" style="color: var(--cobalt);">WHAT CLEARS THE BAR</span>
+                <p>Bangers you actually wrote, real taste in timing and voice, and zero robotic thread-bro templates.</p>
+                <a href="https://www.8x.careers/join" target="_blank" rel="noopener" class="apply-btn">Apply &amp; get task ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="network-callout">
+          <p>
+            <strong>Not looking for a core role?</strong> We also run paid 2-week creator sourcing sprints, 2% deal rev-share scouting cohorts, LinkedIn creator work, and live outbound floors.
+          </p>
+          <a href="https://www.8x.careers/join" target="_blank" rel="noopener" class="btn-secondary">
+            Switch to Earn with 8x ↗
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- COBALT FOOTER (e2.vc anchor) -->
+  <footer class="shell section-blue footer-section">
+    <div class="grid-backdrop" aria-hidden="true">
+      <div class="grid-backdrop-inner">
+        <div class="grid-col-line"></div>
+        <div class="grid-col-line"></div>
+        <div class="grid-col-line"></div>
+        <div class="grid-col-line"></div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-clocks">
+          <div class="clock-row">
+            <span aria-hidden="true">✳</span>
+            <span class="clock-city">SAN FRANCISCO</span>
+            <span class="clock-time" id="clock-sf">--:--</span>
+          </div>
+          <div class="clock-row">
+            <span aria-hidden="true">✳</span>
+            <span class="clock-city">LONDON</span>
+            <span class="clock-time" id="clock-lon">--:--</span>
+          </div>
+          <div class="clock-row">
+            <span aria-hidden="true">✳</span>
+            <span class="clock-city">REMOTE / UTC</span>
+            <span class="clock-time" id="clock-utc">--:--</span>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <span class="mono-tag footer-col-title">THIS PAGE</span>
+          <a href="#thesis">THESIS</a>
+          <a href="#filter">SELF-SELECT</a>
+          <a href="#verticals">VERTICALS</a>
+          <a href="#founders">FOUNDERS</a>
+          <a href="#roles">OPEN ROLES</a>
+        </div>
+
+        <div class="footer-col">
+          <span class="mono-tag footer-col-title">NETWORK &amp; LINKS</span>
+          <a href="https://www.8x.careers/join" target="_blank" rel="noopener">8X.CAREERS ↗</a>
+          <a href="https://8x.social/" target="_blank" rel="noopener">8X.SOCIAL ↗</a>
+          <a href="https://8x.business/" target="_blank" rel="noopener">8X.BUSINESS ↗</a>
+          <a href="https://8x.sale/" target="_blank" rel="noopener">8X.SALE ↗</a>
+          <a href="https://www.linkedin.com/company/8x-human/" target="_blank" rel="noopener">LINKEDIN ↗</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-copy mono-tag">
+          © 2026 8X · HUMAN ORCHESTRATION · REMOTE-FIRST, BUILT FROM SAN FRANCISCO
+        </div>
+        <div class="footer-giant-mark" aria-hidden="true">
+          <span class="serif-8x">8x</span>.life
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 1. Fullscreen Menu Overlay
+    (function () {
+      const overlay = document.getElementById("menuOverlay");
+      const openBtn = document.getElementById("menuOpenBtn");
+      const closeBtn = document.getElementById("menuCloseBtn");
+      const links = overlay.querySelectorAll("a");
+
+      function setMenu(open) {
+        overlay.classList.toggle("open", open);
+        openBtn.setAttribute("aria-expanded", String(open));
+        document.body.style.overflow = open ? "hidden" : "";
+      }
+
+      openBtn.addEventListener("click", () => setMenu(true));
+      closeBtn.addEventListener("click", () => setMenu(false));
+      links.forEach((link) => {
+        link.addEventListener("click", () => setMenu(false));
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && overlay.classList.contains("open")) {
+          setMenu(false);
+        }
+      });
+    })();
+
+    // 2. Self-Selection Filter Toggle
+    (function () {
+      const buttons = document.querySelectorAll("[data-filter]");
+      const colStay = document.getElementById("colStay");
+      const colLeave = document.getElementById("colLeave");
+
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          buttons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const mode = btn.getAttribute("data-filter");
+          colStay.classList.toggle("dimmed", mode === "leave");
+          colLeave.classList.toggle("dimmed", mode === "stay");
+        });
+      });
+    })();
+
+    // 3. Vertical Proof Card Details Toggle
+    (function () {
+      document.querySelectorAll(".proof-toggle").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const detail = btn.nextElementSibling;
+          const isOpen = detail.classList.toggle("open");
+          btn.setAttribute("aria-expanded", String(isOpen));
+          btn.textContent = isOpen
+            ? "Hide core team scope −"
+            : "What the core team builds here +";
+        });
+      });
+    })();
+
+    // 4. Open Roles Filter & Accordion
+    (function () {
+      const chips = document.querySelectorAll("[data-cat].role-chip");
+      const rows = document.querySelectorAll(".role-row");
+
+      chips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          chips.forEach((c) => c.classList.remove("active"));
+          chip.classList.add("active");
+          const cat = chip.getAttribute("data-cat");
+          rows.forEach((row) => {
+            const match = cat === "all" || row.getAttribute("data-cat") === cat;
+            row.style.display = match ? "" : "none";
+          });
+        });
+      });
+
+      rows.forEach((row) => {
+        const summary = row.querySelector(".role-summary");
+        const action = row.querySelector(".role-action");
+        summary.addEventListener("click", () => {
+          const isOpen = row.classList.toggle("open");
+          summary.setAttribute("aria-expanded", String(isOpen));
+          action.textContent = isOpen ? "DETAILS −" : "DETAILS +";
+        });
+      });
+    })();
+
+    // 5. Live Global Hub Clocks (San Francisco, London, UTC)
+    (function () {
+      const zones = [
+        { id: "clock-sf", tz: "America/Los_Angeles" },
+        { id: "clock-lon", tz: "Europe/London" },
+        { id: "clock-utc", tz: "UTC" },
+      ];
+
+      function tick() {
+        const now = new Date();
+        zones.forEach(({ id, tz }) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.textContent = new Intl.DateTimeFormat("en-US", {
+            timeZone: tz,
+            hour: "numeric",
+            minute: "2-digit",
+            hour12: true,
+          }).format(now);
+        });
+      }
+
+      tick();
+      setInterval(tick, 15000);
+    })();
+  </script>
+</body>
+</html>
