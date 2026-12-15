@@ -72,6 +72,27 @@
     footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px}
     footer strong{color:white}
     .disclaimer{padding:10px 16px;text-align:center;background:#fff4e9;color:#79583f;font-size:11px;letter-spacing:.02em}
+    .hero-photo{position:relative;min-height:490px;border-radius:34px;overflow:hidden;background:#dcece4}
+    .hero-photo img{width:100%;height:100%;min-height:490px;object-fit:cover;display:block}
+    .photo-caption{position:absolute;left:22px;right:22px;bottom:22px;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);padding:20px 22px;border-radius:20px;box-shadow:var(--shadow)}
+    .photo-caption strong{display:block;font:500 25px/1.15 Georgia,serif;margin-bottom:5px}
+    .photo-caption span{font-size:13px;color:var(--muted)}
+    .service-list{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:28px 0 34px}
+    .service-pill{padding:15px 12px;border:1px solid var(--line);border-radius:16px;background:#fff;text-align:center;font-size:13px;font-weight:700}
+    .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+    .detail-photo{width:100%;height:360px;object-fit:cover;border-radius:26px}
+    .detail-copy ul{padding-left:20px;color:var(--muted)}.detail-copy li{margin:9px 0}
+    .quote-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .quote{background:var(--cream);border:1px solid var(--line);padding:25px;border-radius:20px;font:italic 17px/1.55 Georgia,serif}
+    .quote small{display:block;font:700 11px/1.4 system-ui,sans-serif;color:var(--muted);margin-top:18px;letter-spacing:.08em;text-transform:uppercase}
+    .team-feature{display:grid;grid-template-columns:220px 1fr;gap:30px;align-items:center;max-width:760px}
+    .team-feature img{width:220px;height:220px;object-fit:cover;border-radius:28px}
+    .team-feature p{color:var(--muted)}
+    .trust-band{background:#173b3a;color:#fff;padding:34px 0}
+    .trust-inner{display:flex;justify-content:space-between;align-items:center;gap:25px;flex-wrap:wrap}
+    .trust-inner strong{font:500 28px Georgia,serif}.trust-inner span{color:#d3e4dd;font-size:14px}
+    .contact-details{display:flex;gap:22px;flex-wrap:wrap;margin-top:20px;color:var(--muted);font-size:14px}
+    @media(max-width:850px){.service-list{grid-template-columns:repeat(2,1fr)}.quote-grid{grid-template-columns:1fr}.detail-grid{grid-template-columns:1fr}.team-feature{grid-template-columns:150px 1fr}.team-feature img{width:150px;height:150px}}
     @media(max-width:850px){
       .hero-grid,.approach{grid-template-columns:1fr;gap:38px}
       .visual{min-height:390px}
@@ -103,7 +124,7 @@
     <nav class="wrap" aria-label="Main navigation">
       <a class="brand" href="#home" aria-label="Rachel Cares home"><span class="brand-mark">r</span><span>rachel cares<span style="color:#c18b70">.</span></span></a>
       <div class="navlinks">
-        <a href="#care">Care & support</a><a href="#approach">Our approach</a><a href="#contact" class="btn">Get in touch</a>
+        <a href="#care">Services</a><a href="#testimonials">Testimonials</a><a href="#team">Our team</a><a href="#contact" class="btn">Get in touch</a>
       </div>
     </nav>
   </header>
@@ -121,17 +142,9 @@
           </div>
           <p class="note">A clear, calm starting point for people looking for care and for the families supporting them.</p>
         </div>
-        <div class="visual" aria-label="Abstract warm illustration representing care and connection">
-          <div class="art-card">
-            <div class="art-kicker">The Rachel Cares approach</div>
-            <div class="art-title">Every person deserves to feel seen.</div>
-            <div class="art-line"></div>
-            <div class="art-row"><span class="art-icon">♡</span><span>Respect, dignity and kindness</span></div>
-            <div class="art-line"></div>
-            <div class="art-row"><span class="art-icon">✳</span><span>Support shaped around the individual</span></div>
-            <div class="art-line"></div>
-            <div class="art-row"><span class="art-icon">⌂</span><span>Confidence in everyday life</span></div>
-          </div>
+        <div class="hero-photo">
+          <img src="https://static.wixstatic.com/media/11062b_311a38e142264efeb56673c319b27d46~mv2.jpg/v1/fill/w_980%2Ch_653%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/11062b_311a38e142264efeb56673c319b27d46~mv2.jpg" alt="Care at home image used on the Rachel Cares website">
+          <div class="photo-caption"><strong>Care at home, tailored to you.</strong><span>Supporting people across the Porthcawl area.</span></div>
         </div>
       </div>
     </section>
@@ -140,15 +153,17 @@
       <div class="wrap">
         <div class="section-head">
           <span class="eyebrow">Care and support</span>
-          <h2>People first. Always.</h2>
-          <p>Finding the right support should feel straightforward. Start with a conversation about the person, their preferences and the kind of help that would make a difference.</p>
+          <h2>Care that fits around your life.</h2>
+          <p>Rachel Cares Ltd provides domiciliary care in your own home, with support tailored to your needs. The team works with each client and their family to develop a personalised Support Plan and help people achieve their desired outcomes.</p>
         </div>
-        <div class="cards">
-          <article class="card"><span class="card-number">01 / PERSONAL</span><h3>Personal support</h3><p>Respectful help with day-to-day personal needs, delivered with dignity and sensitivity.</p></article>
-          <article class="card"><span class="card-number">02 / EVERYDAY</span><h3>Everyday assistance</h3><p>Practical support that can help make daily routines feel more manageable and comfortable.</p></article>
-          <article class="card"><span class="card-number">03 / CONNECTION</span><h3>Companionship</h3><p>Time, conversation and human connection matter. Care should recognise the whole person.</p></article>
+        <div class="service-list" aria-label="Rachel Cares services">
+          <div class="service-pill">Personal Care</div><div class="service-pill">Domestic Care</div><div class="service-pill">Companionship</div><div class="service-pill">Dementia Support</div><div class="service-pill">End of life care</div>
         </div>
-        <p class="note">Concept copy only. The service categories and wording should be checked and approved by Rachel Cares before publication.</p>
+        <div class="detail-grid">
+          <img class="detail-photo" src="https://static.wixstatic.com/media/aa1a40_3b81d1490e49417a8f7d3426b5216fab~mv2.jpg/v1/fill/w_491%2Ch_327%2Cal_c%2Cq_80%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/aa1a40_3b81d1490e49417a8f7d3426b5216fab~mv2.jpg" alt="Care service photograph from the Rachel Cares website">
+          <div class="detail-copy"><span class="eyebrow">Personal care</span><h2>Practical help, delivered with dignity.</h2><p class="intro">The existing Rachel Cares service information includes assistance with:</p><ul><li>Bathing, washing and dressing</li><li>Toileting needs</li><li>Managing medication</li><li>Meals, including preparation</li><li>Monitoring nutrition and fluid intake</li><li>Basic stoma and catheter care (changing bag)</li><li>Mobility, moving and handling</li></ul></div>
+        </div>
+        <p class="note">Service names and details are taken from the current Rachel Cares website. The full scope of each service should be confirmed by the business before launch.</p>
       </div>
     </section>
 
@@ -168,16 +183,37 @@
       </div>
     </section>
 
+    <section class="trust-band">
+      <div class="wrap trust-inner"><div><strong>Rated “Excellent”</strong><br><span>Rachel Cares reports an Excellent rating across the board in its 2026 CIW inspection.</span></div><div><strong>100% Excellent</strong><br><span>Result reported in the 2025 Client Satisfaction Survey.</span></div></div>
+    </section>
+
+    <section class="section white" id="testimonials">
+      <div class="wrap"><div class="section-head"><span class="eyebrow">Feedback from clients</span><h2>Kind words from the people who know the care.</h2><p>Selected testimonials published on the Rachel Cares website.</p></div>
+        <div class="quote-grid">
+          <blockquote class="quote">“Would highly recommend. The care service is excellent. Nothing is too much trouble. We are very happy with the care we receive.”<small>Client feedback · December 2025</small></blockquote>
+          <blockquote class="quote">“The carers are friendly, reliable, professional and very thorough in all they do. Lovely people who really care.”<small>Client feedback · December 2025</small></blockquote>
+          <blockquote class="quote">“I am so pleased with the care my mum receives. It is Outstanding and my mum is very happy with her care.”<small>Client feedback · December 2025</small></blockquote>
+        </div>
+        <p class="note">Testimonials are reproduced from the public website. Names are not displayed.</p>
+      </div>
+    </section>
+
+    <section class="section" id="team">
+      <div class="wrap"><div class="section-head"><span class="eyebrow">Meet the team</span><h2>People behind the care.</h2><p>The current website introduces a wider team of care and management staff. Here is the owner and Care Services Director.</p></div>
+        <div class="team-feature"><img src="https://static.wixstatic.com/media/aa1a40_35fe09fd5c6b405ba1a0934506ba7058~mv2.png/v1/fill/w_189%2Ch_190%2Cal_c%2Clg_1%2Cq_85%2Cenc_avif%2Cquality_auto/Rachel.png" alt="Rachel Young, Rachel Cares"><div><h3 style="font-size:25px;margin:0 0 5px">Rachel Young</h3><strong>Owner / Care Services Director &amp; Manager</strong><p>Rachel and the team provide tailored home care support in the Porthcawl area.</p></div></div>
+      </div>
+    </section>
+
     <section class="cta" id="contact">
       <div class="wrap cta-inner">
-        <div><span class="eyebrow">Let's talk</span><h2>Looking for care or have a question?</h2><p>Get in touch with the team to start a conversation.</p></div>
+        <div><span class="eyebrow">Let's talk</span><h2>Looking for care or have a question?</h2><p>Get in touch with the team to start a conversation.</p><div class="contact-details"><a href="tel:07426989935">07426 989 935</a><a href="mailto:info@rachelcares.co.uk">info@rachelcares.co.uk</a></div></div>
         <a class="btn" href="mailto:info@rachelcares.co.uk?subject=Care%20enquiry">Email Rachel Cares ↗</a>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="wrap"><div><strong>rachel cares.</strong><br>Care that feels personal.</div><div>Website concept · Prepared as an independent design proposal</div></div>
+    <div class="wrap"><div><strong>rachel cares.</strong><br>Care that feels personal.</div><div>Independent redesign concept · Contact details and public content sourced from Rachel Cares</div></div>
   </footer>
 </body>
 </html>
