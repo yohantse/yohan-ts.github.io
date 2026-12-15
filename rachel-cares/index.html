@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f2">
+  <meta name="description" content="An independent website concept for Rachel Cares, focused on clear information, trust and personal care.">
+  <title>Rachel Cares | Care that feels personal</title>
+  <style>
+    :root{
+      --ink:#173b3a; --muted:#647875; --green:#245e55; --mint:#dcece4;
+      --cream:#f7f7f2; --white:#fff; --peach:#f2c9b5; --line:#e4e9e3;
+      --shadow:0 24px 70px rgba(23,59,58,.10); --radius:24px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1160px,calc(100% - 44px));margin:auto}
+    .topbar{padding:12px 0;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+    .topbar .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    header{position:sticky;top:0;z-index:10;background:rgba(247,247,242,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(228,233,227,.85)}
+    nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.04em;font-size:22px}
+    .brand-mark{width:42px;height:42px;border-radius:15px;background:var(--green);display:grid;place-items:center;color:white;font-size:22px}
+    .navlinks{display:flex;align-items:center;gap:30px;font-size:14px;font-weight:650;color:#49615d}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:999px;background:var(--green);color:white;font-weight:700;font-size:14px;transition:.2s ease;border:1px solid var(--green)}
+    .btn:hover{background:#194940;transform:translateY(-2px)}
+    .btn.secondary{background:transparent;color:var(--green)}
+    .btn.secondary:hover{background:var(--mint)}
+    .hero{padding:78px 0 86px;overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:64px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--green);font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:25px;height:2px;background:var(--peach)}
+    h1{font-size:clamp(46px,6.2vw,76px);line-height:1.02;letter-spacing:-.065em;margin:22px 0}
+    h1 em{font-family:Georgia,serif;font-weight:500;color:var(--green)}
+    .hero-copy{max-width:510px;color:var(--muted);font-size:18px;line-height:1.75}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+    .note{font-size:12px;color:var(--muted);margin-top:18px}
+    .visual{position:relative;min-height:490px;border-radius:34px;background:var(--mint);overflow:hidden;display:flex;align-items:center;justify-content:center}
+    .visual:before{content:"";position:absolute;width:360px;height:360px;border-radius:50%;background:#f4d9c9;right:-90px;top:-105px}
+    .visual:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:#b9d6c7;left:-90px;bottom:-110px}
+    .art-card{position:relative;z-index:1;width:72%;padding:28px;border-radius:26px;background:rgba(255,255,255,.88);box-shadow:var(--shadow);transform:rotate(-3deg)}
+    .art-kicker{font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:var(--green)}
+    .art-title{font:500 34px/1.1 Georgia,serif;margin:16px 0 22px}
+    .art-line{height:1px;background:var(--line);margin:16px 0}
+    .art-row{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted)}
+    .art-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:12px;background:var(--mint);color:var(--green);font-size:17px}
+    .section{padding:86px 0}
+    .section.white{background:var(--white)}
+    .section-head{max-width:650px;margin-bottom:38px}
+    h2{font-size:clamp(34px,4vw,49px);line-height:1.1;letter-spacing:-.05em;margin:14px 0}
+    .section-head p,.intro{color:var(--muted);font-size:17px;max-width:650px}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:var(--cream);border:1px solid var(--line);border-radius:var(--radius);padding:28px;min-height:220px}
+    .card-number{font-size:12px;color:var(--green);font-weight:800;letter-spacing:.1em}
+    .card h3{font-size:21px;letter-spacing:-.03em;margin:26px 0 8px}
+    .card p{color:var(--muted);font-size:14px;margin:0}
+    .approach{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:start}
+    .approach-panel{background:var(--green);color:white;border-radius:28px;padding:38px}
+    .approach-panel p{color:#d3e4dd}
+    .steps{display:grid;gap:22px}
+    .step{display:grid;grid-template-columns:46px 1fr;gap:16px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+    .step-num{width:42px;height:42px;border-radius:14px;background:var(--mint);display:grid;place-items:center;color:var(--green);font-weight:800}
+    .step h3{margin:0 0 5px;font-size:18px}
+    .step p{margin:0;color:var(--muted);font-size:14px}
+    .cta{background:#e9f0e9;padding:76px 0}
+    .cta-inner{display:flex;justify-content:space-between;align-items:center;gap:30px}
+    .cta h2{max-width:640px;margin-bottom:10px}
+    .cta p{color:var(--muted);margin:0}
+    footer{padding:34px 0;background:#173b3a;color:#d3e4dd}
+    footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px}
+    footer strong{color:white}
+    .disclaimer{padding:10px 16px;text-align:center;background:#fff4e9;color:#79583f;font-size:11px;letter-spacing:.02em}
+    @media(max-width:850px){
+      .hero-grid,.approach{grid-template-columns:1fr;gap:38px}
+      .visual{min-height:390px}
+      .cards{grid-template-columns:1fr}
+      .card{min-height:unset}
+      .cta-inner{align-items:flex-start;flex-direction:column}
+      .navlinks{gap:14px}
+    }
+    @media(max-width:560px){
+      .wrap{width:min(100% - 32px,1160px)}
+      nav{height:72px}.navlinks a:not(.btn){display:none}
+      .navlinks{margin-left:auto}
+      .hero{padding:54px 0 62px}
+      .visual{min-height:330px;border-radius:25px}
+      .art-card{width:82%;padding:22px}
+      .art-title{font-size:28px}
+      .section{padding:64px 0}
+      .approach-panel{padding:28px}
+      .topbar .wrap{font-size:11px}
+    }
+  </style>
+</head>
+<body>
+  <div class="disclaimer">Independent website redesign concept · Not the official Rachel Cares website</div>
+  <div class="topbar">
+    <div class="wrap"><span>A more welcoming way to find care and support</span><span>Illustrative concept for Rachel Cares</span></div>
+  </div>
+  <header>
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Rachel Cares home"><span class="brand-mark">r</span><span>rachel cares<span style="color:#c18b70">.</span></span></a>
+      <div class="navlinks">
+        <a href="#care">Care & support</a><a href="#approach">Our approach</a><a href="#contact" class="btn">Get in touch</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">Care, with people at the heart</span>
+          <h1>Support that feels <em>personal.</em></h1>
+          <p class="hero-copy">Good care is about more than a service. It is about listening, understanding what matters, and helping people feel comfortable, respected and supported in their own lives.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#contact">Talk to our team <span aria-hidden="true" style="margin-left:9px">↗</span></a>
+            <a class="btn secondary" href="#care">Explore support</a>
+          </div>
+          <p class="note">A clear, calm starting point for people looking for care and for the families supporting them.</p>
+        </div>
+        <div class="visual" aria-label="Abstract warm illustration representing care and connection">
+          <div class="art-card">
+            <div class="art-kicker">The Rachel Cares approach</div>
+            <div class="art-title">Every person deserves to feel seen.</div>
+            <div class="art-line"></div>
+            <div class="art-row"><span class="art-icon">♡</span><span>Respect, dignity and kindness</span></div>
+            <div class="art-line"></div>
+            <div class="art-row"><span class="art-icon">✳</span><span>Support shaped around the individual</span></div>
+            <div class="art-line"></div>
+            <div class="art-row"><span class="art-icon">⌂</span><span>Confidence in everyday life</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section white" id="care">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Care and support</span>
+          <h2>People first. Always.</h2>
+          <p>Finding the right support should feel straightforward. Start with a conversation about the person, their preferences and the kind of help that would make a difference.</p>
+        </div>
+        <div class="cards">
+          <article class="card"><span class="card-number">01 / PERSONAL</span><h3>Personal support</h3><p>Respectful help with day-to-day personal needs, delivered with dignity and sensitivity.</p></article>
+          <article class="card"><span class="card-number">02 / EVERYDAY</span><h3>Everyday assistance</h3><p>Practical support that can help make daily routines feel more manageable and comfortable.</p></article>
+          <article class="card"><span class="card-number">03 / CONNECTION</span><h3>Companionship</h3><p>Time, conversation and human connection matter. Care should recognise the whole person.</p></article>
+        </div>
+        <p class="note">Concept copy only. The service categories and wording should be checked and approved by Rachel Cares before publication.</p>
+      </div>
+    </section>
+
+    <section class="section" id="approach">
+      <div class="wrap approach">
+        <div class="approach-panel">
+          <span class="eyebrow" style="color:#d8e9df">A thoughtful approach</span>
+          <h2 style="margin-top:18px">Care starts with listening.</h2>
+          <p>Every person has their own routines, priorities and story. A good conversation is the first step towards understanding what support may be appropriate.</p>
+          <a class="btn" href="#contact" style="background:#fff;color:var(--green);border-color:#fff;margin-top:14px">Start a conversation</a>
+        </div>
+        <div class="steps">
+          <div class="step"><span class="step-num">1</span><div><h3>Tell us what matters</h3><p>Share what kind of support you are looking for and what is important to the person receiving care.</p></div></div>
+          <div class="step"><span class="step-num">2</span><div><h3>Talk through the options</h3><p>Have a clear conversation about needs, expectations and whether the service is a suitable fit.</p></div></div>
+          <div class="step"><span class="step-num">3</span><div><h3>Agree the next steps</h3><p>Make sure the plan, responsibilities and practical details are understood before anything begins.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="contact">
+      <div class="wrap cta-inner">
+        <div><span class="eyebrow">Let's talk</span><h2>Looking for care or have a question?</h2><p>Get in touch with the team to start a conversation.</p></div>
+        <a class="btn" href="mailto:info@rachelcares.co.uk?subject=Care%20enquiry">Email Rachel Cares ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap"><div><strong>rachel cares.</strong><br>Care that feels personal.</div><div>Website concept · Prepared as an independent design proposal</div></div>
+  </footer>
+</body>
+</html>
