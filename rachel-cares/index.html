@@ -1,219 +1,74 @@
 <!doctype html>
 <html lang="en-GB">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f7f2">
-  <meta name="description" content="An independent website concept for Rachel Cares, focused on clear information, trust and personal care.">
-  <title>Rachel Cares | Care that feels personal</title>
-  <style>
-    :root{
-      --ink:#173b3a; --muted:#647875; --green:#245e55; --mint:#dcece4;
-      --cream:#f7f7f2; --white:#fff; --peach:#f2c9b5; --line:#e4e9e3;
-      --shadow:0 24px 70px rgba(23,59,58,.10); --radius:24px;
-    }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6}
-    a{color:inherit;text-decoration:none}
-    .wrap{width:min(1160px,calc(100% - 44px));margin:auto}
-    .topbar{padding:12px 0;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
-    .topbar .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-    header{position:sticky;top:0;z-index:10;background:rgba(247,247,242,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(228,233,227,.85)}
-    nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-    .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.04em;font-size:22px}
-    .brand-mark{width:42px;height:42px;border-radius:15px;background:var(--green);display:grid;place-items:center;color:white;font-size:22px}
-    .navlinks{display:flex;align-items:center;gap:30px;font-size:14px;font-weight:650;color:#49615d}
-    .btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:999px;background:var(--green);color:white;font-weight:700;font-size:14px;transition:.2s ease;border:1px solid var(--green)}
-    .btn:hover{background:#194940;transform:translateY(-2px)}
-    .btn.secondary{background:transparent;color:var(--green)}
-    .btn.secondary:hover{background:var(--mint)}
-    .hero{padding:78px 0 86px;overflow:hidden}
-    .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:64px;align-items:center}
-    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--green);font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
-    .eyebrow:before{content:"";width:25px;height:2px;background:var(--peach)}
-    h1{font-size:clamp(46px,6.2vw,76px);line-height:1.02;letter-spacing:-.065em;margin:22px 0}
-    h1 em{font-family:Georgia,serif;font-weight:500;color:var(--green)}
-    .hero-copy{max-width:510px;color:var(--muted);font-size:18px;line-height:1.75}
-    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-    .note{font-size:12px;color:var(--muted);margin-top:18px}
-    .visual{position:relative;min-height:490px;border-radius:34px;background:var(--mint);overflow:hidden;display:flex;align-items:center;justify-content:center}
-    .visual:before{content:"";position:absolute;width:360px;height:360px;border-radius:50%;background:#f4d9c9;right:-90px;top:-105px}
-    .visual:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:#b9d6c7;left:-90px;bottom:-110px}
-    .art-card{position:relative;z-index:1;width:72%;padding:28px;border-radius:26px;background:rgba(255,255,255,.88);box-shadow:var(--shadow);transform:rotate(-3deg)}
-    .art-kicker{font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:var(--green)}
-    .art-title{font:500 34px/1.1 Georgia,serif;margin:16px 0 22px}
-    .art-line{height:1px;background:var(--line);margin:16px 0}
-    .art-row{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted)}
-    .art-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:12px;background:var(--mint);color:var(--green);font-size:17px}
-    .section{padding:86px 0}
-    .section.white{background:var(--white)}
-    .section-head{max-width:650px;margin-bottom:38px}
-    h2{font-size:clamp(34px,4vw,49px);line-height:1.1;letter-spacing:-.05em;margin:14px 0}
-    .section-head p,.intro{color:var(--muted);font-size:17px;max-width:650px}
-    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-    .card{background:var(--cream);border:1px solid var(--line);border-radius:var(--radius);padding:28px;min-height:220px}
-    .card-number{font-size:12px;color:var(--green);font-weight:800;letter-spacing:.1em}
-    .card h3{font-size:21px;letter-spacing:-.03em;margin:26px 0 8px}
-    .card p{color:var(--muted);font-size:14px;margin:0}
-    .approach{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:start}
-    .approach-panel{background:var(--green);color:white;border-radius:28px;padding:38px}
-    .approach-panel p{color:#d3e4dd}
-    .steps{display:grid;gap:22px}
-    .step{display:grid;grid-template-columns:46px 1fr;gap:16px;padding-bottom:22px;border-bottom:1px solid var(--line)}
-    .step-num{width:42px;height:42px;border-radius:14px;background:var(--mint);display:grid;place-items:center;color:var(--green);font-weight:800}
-    .step h3{margin:0 0 5px;font-size:18px}
-    .step p{margin:0;color:var(--muted);font-size:14px}
-    .cta{background:#e9f0e9;padding:76px 0}
-    .cta-inner{display:flex;justify-content:space-between;align-items:center;gap:30px}
-    .cta h2{max-width:640px;margin-bottom:10px}
-    .cta p{color:var(--muted);margin:0}
-    footer{padding:34px 0;background:#173b3a;color:#d3e4dd}
-    footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px}
-    footer strong{color:white}
-    .disclaimer{padding:10px 16px;text-align:center;background:#fff4e9;color:#79583f;font-size:11px;letter-spacing:.02em}
-    .hero-photo{position:relative;min-height:490px;border-radius:34px;overflow:hidden;background:#dcece4}
-    .hero-photo img{width:100%;height:100%;min-height:490px;object-fit:cover;display:block}
-    .photo-caption{position:absolute;left:22px;right:22px;bottom:22px;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);padding:20px 22px;border-radius:20px;box-shadow:var(--shadow)}
-    .photo-caption strong{display:block;font:500 25px/1.15 Georgia,serif;margin-bottom:5px}
-    .photo-caption span{font-size:13px;color:var(--muted)}
-    .service-list{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:28px 0 34px}
-    .service-pill{padding:15px 12px;border:1px solid var(--line);border-radius:16px;background:#fff;text-align:center;font-size:13px;font-weight:700}
-    .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
-    .detail-photo{width:100%;height:360px;object-fit:cover;border-radius:26px}
-    .detail-copy ul{padding-left:20px;color:var(--muted)}.detail-copy li{margin:9px 0}
-    .quote-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-    .quote{background:var(--cream);border:1px solid var(--line);padding:25px;border-radius:20px;font:italic 17px/1.55 Georgia,serif}
-    .quote small{display:block;font:700 11px/1.4 system-ui,sans-serif;color:var(--muted);margin-top:18px;letter-spacing:.08em;text-transform:uppercase}
-    .team-feature{display:grid;grid-template-columns:220px 1fr;gap:30px;align-items:center;max-width:760px}
-    .team-feature img{width:220px;height:220px;object-fit:cover;border-radius:28px}
-    .team-feature p{color:var(--muted)}
-    .trust-band{background:#173b3a;color:#fff;padding:34px 0}
-    .trust-inner{display:flex;justify-content:space-between;align-items:center;gap:25px;flex-wrap:wrap}
-    .trust-inner strong{font:500 28px Georgia,serif}.trust-inner span{color:#d3e4dd;font-size:14px}
-    .contact-details{display:flex;gap:22px;flex-wrap:wrap;margin-top:20px;color:var(--muted);font-size:14px}
-    @media(max-width:850px){.service-list{grid-template-columns:repeat(2,1fr)}.quote-grid{grid-template-columns:1fr}.detail-grid{grid-template-columns:1fr}.team-feature{grid-template-columns:150px 1fr}.team-feature img{width:150px;height:150px}}
-    @media(max-width:850px){
-      .hero-grid,.approach{grid-template-columns:1fr;gap:38px}
-      .visual{min-height:390px}
-      .cards{grid-template-columns:1fr}
-      .card{min-height:unset}
-      .cta-inner{align-items:flex-start;flex-direction:column}
-      .navlinks{gap:14px}
-    }
-    @media(max-width:560px){
-      .wrap{width:min(100% - 32px,1160px)}
-      nav{height:72px}.navlinks a:not(.btn){display:none}
-      .navlinks{margin-left:auto}
-      .hero{padding:54px 0 62px}
-      .visual{min-height:330px;border-radius:25px}
-      .art-card{width:82%;padding:22px}
-      .art-title{font-size:28px}
-      .section{padding:64px 0}
-      .approach-panel{padding:28px}
-      .topbar .wrap{font-size:11px}
-    }
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f7f7f2">
+<meta name="description" content="Rachel Cares provides personalised home care and support in the Porthcawl area. Explore care services and contact the team.">
+<title>Rachel Cares | Home care with you at the heart</title>
+<style>
+:root{--ink:#173b37;--green:#286257;--green2:#39786b;--sage:#dce9df;--sage2:#edf3ed;--cream:#f7f7f1;--paper:#fffefa;--muted:#687b75;--line:#e3e9e1;--peach:#e7bda6;--gold:#c69b68;--shadow:0 24px 70px #173b3714;--r:26px;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}body.menu-open{overflow:hidden}a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}button,a{-webkit-tap-highlight-color:transparent}.wrap{width:min(1180px,calc(100% - 48px));margin:auto}.announcement{background:var(--ink);color:#e8f0e9;font-size:12px;letter-spacing:.04em}.announcement .wrap{display:flex;justify-content:space-between;gap:15px;padding:9px 0}.announcement a{text-decoration:underline;text-underline-offset:3px}
+header{position:sticky;top:0;z-index:50;background:#f7f7f1ed;backdrop-filter:blur(18px);border-bottom:1px solid #e3e9e1c9}.nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:25px}.brand{display:flex;align-items:center;gap:12px;font-weight:850;font-size:22px;letter-spacing:-1.1px}.brand-mark{width:42px;height:42px;border-radius:15px;background:var(--green);color:white;display:grid;place-items:center;font:italic 28px var(--serif)}.brand span:last-child i{color:#bd8d70;font-style:normal}.navlinks{display:flex;align-items:center;gap:27px;font-size:13px;font-weight:700;color:#526a63}.navlinks a:not(.btn):hover{color:var(--green2)}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 21px;border-radius:100px;background:var(--green);border:1px solid var(--green);color:white;font-size:13px;font-weight:750;transition:.22s;cursor:pointer}.btn:hover{background:#1c4c43;transform:translateY(-2px);box-shadow:0 9px 22px #173b3720}.btn.light{background:white;color:var(--green);border-color:white}.btn.outline{background:transparent;color:var(--green)}.btn.outline:hover{background:var(--sage2);box-shadow:none}.menu-toggle{display:none;border:1px solid var(--line);background:white;color:var(--ink);border-radius:50%;width:44px;height:44px;font-size:20px;cursor:pointer}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--green2);font-size:11px;font-weight:850;letter-spacing:.15em;text-transform:uppercase}.eyebrow:before{content:'';width:25px;height:2px;background:var(--peach)}h1,h2,h3,p{margin-top:0}h1{font:500 clamp(48px,6.6vw,82px)/.99 var(--serif);letter-spacing:-.055em;margin:20px 0 24px;max-width:650px}h1 em,h2 em{color:var(--green2);font-weight:500}h2{font:500 clamp(36px,4.4vw,56px)/1.07 var(--serif);letter-spacing:-.045em;margin:15px 0 18px}h3{letter-spacing:-.025em}.lead{font-size:17px;line-height:1.8;color:var(--muted);max-width:570px}.hero{padding:70px 0 80px;overflow:hidden}.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0 24px}.micro-trust{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px}.micro-trust b{color:var(--green)}.avatars{display:flex}.avatars span{width:28px;height:28px;border:2px solid var(--cream);border-radius:50%;background:var(--sage);display:grid;place-items:center;margin-left:-7px;font-size:10px;color:var(--green)}.avatars span:first-child{margin-left:0}.hero-visual{position:relative;padding:0 0 35px 28px}.hero-photo{height:535px;width:100%;border-radius:46% 46% 25px 25px;object-fit:cover;display:block;background:var(--sage)}.hero-sticker{position:absolute;left:0;bottom:0;background:var(--paper);padding:20px 23px;border-radius:18px;box-shadow:var(--shadow);max-width:245px}.hero-sticker b{font:500 23px/1.1 var(--serif);display:block;margin-bottom:7px}.hero-sticker span{font-size:12px;color:var(--muted)}.round-note{position:absolute;right:-18px;top:42px;width:108px;height:108px;border-radius:50%;background:var(--peach);display:grid;place-items:center;text-align:center;font:italic 16px/1.15 var(--serif);transform:rotate(8deg);padding:15px}
+.trust-strip{background:var(--sage2);border-block:1px solid var(--line)}.trust-items{display:grid;grid-template-columns:repeat(3,1fr);padding:25px 0}.trust-item{display:flex;gap:14px;align-items:center;padding:0 25px;border-right:1px solid #d6e0d7}.trust-item:first-child{padding-left:0}.trust-item:last-child{border:0}.trust-icon{width:42px;height:42px;flex:0 0 42px;border-radius:14px;background:white;display:grid;place-items:center;color:var(--green);font-size:19px}.trust-item b{display:block;font-size:13px}.trust-item small{display:block;color:var(--muted);font-size:11px}
+.section{padding:100px 0}.section.white{background:var(--paper)}.section-head{max-width:680px;margin-bottom:45px}.section-head p{color:var(--muted);font-size:16px;line-height:1.8}.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.service-card{background:var(--cream);border:1px solid var(--line);border-radius:22px;padding:27px;min-height:235px;display:flex;flex-direction:column;transition:.25s}.service-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#c8d8cb}.service-icon{width:48px;height:48px;border-radius:16px;background:var(--sage);display:grid;place-items:center;font-size:21px}.service-card h3{font:500 25px var(--serif);margin:22px 0 8px}.service-card p{font-size:13px;color:var(--muted);margin-bottom:20px}.text-link{margin-top:auto;color:var(--green);font-size:12px;font-weight:800;display:inline-flex;gap:8px;align-items:center}.text-link:hover{text-decoration:underline;text-underline-offset:4px}.section-foot{margin-top:28px;color:var(--muted);font-size:12px}
+.service-detail{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center;margin-top:78px}.service-detail.reverse .service-image{order:2}.service-image{height:430px;width:100%;object-fit:cover;border-radius:30px}.service-copy p{color:var(--muted);line-height:1.8}.check-list{list-style:none;padding:0;margin:22px 0}.check-list li{position:relative;padding:8px 0 8px 28px;color:#526a63;font-size:14px}.check-list li:before{content:'✓';position:absolute;left:0;top:8px;width:18px;height:18px;border-radius:50%;background:var(--sage);color:var(--green);font-size:11px;font-weight:900;text-align:center;line-height:18px}
+.feature-band{background:var(--ink);color:white;padding:90px 0}.feature-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:80px;align-items:center}.feature-band h2{color:white}.feature-band .eyebrow{color:#c3d9cd}.feature-band p{color:#c1d0c8}.feature-points{display:grid;grid-template-columns:1fr 1fr;gap:12px}.feature-point{padding:22px;border:1px solid #ffffff25;border-radius:18px;background:#ffffff08}.feature-point b{display:block;font:500 21px var(--serif);margin-bottom:6px}.feature-point span{font-size:12px;color:#c1d0c8}
+.process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.process{padding:26px 25px;border-top:1px solid var(--line)}.process .number{font:italic 38px var(--serif);color:#b58c70}.process h3{font:500 24px var(--serif);margin:12px 0 8px}.process p{font-size:13px;color:var(--muted)}
+.quote-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.quote{margin:0;background:var(--cream);border:1px solid var(--line);border-radius:22px;padding:27px}.stars{color:#b58c70;letter-spacing:3px;font-size:13px}.quote blockquote{font:italic 19px/1.55 var(--serif);margin:17px 0 20px}.quote small{font-size:10px;font-weight:800;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}.review-note{font-size:11px;color:var(--muted);margin-top:18px}
+.about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:center}.portrait-wrap{position:relative}.portrait{width:100%;height:430px;object-fit:cover;border-radius:30px;background:var(--sage)}.portrait-caption{position:absolute;bottom:18px;left:18px;right:18px;padding:16px 19px;background:#fffefaed;backdrop-filter:blur(12px);border-radius:16px}.portrait-caption b{display:block;font:500 20px var(--serif)}.portrait-caption span{font-size:11px;color:var(--muted)}.about-copy p{color:var(--muted);line-height:1.8}.about-signoff{font:italic 24px var(--serif);color:var(--green2);margin-top:20px}
+.faq-layout{display:grid;grid-template-columns:.75fr 1.25fr;gap:70px}.faq-intro p{color:var(--muted)}.faq-list{border-top:1px solid var(--line)}.faq-item{border-bottom:1px solid var(--line)}.faq-question{width:100%;padding:21px 0;background:none;border:0;display:flex;align-items:center;justify-content:space-between;text-align:left;color:var(--ink);font-weight:750;font-size:14px;cursor:pointer;gap:20px}.faq-question span:last-child{font-size:22px;color:var(--green);transition:transform .2s}.faq-answer{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s}.faq-answer>div{overflow:hidden}.faq-answer p{font-size:13px;color:var(--muted);padding:0 35px 18px 0;margin:0}.faq-item.open .faq-answer{grid-template-rows:1fr}.faq-item.open .faq-question span:last-child{transform:rotate(45deg)}
+.contact-section{background:var(--sage2)}.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:start}.contact-copy p{color:var(--muted);line-height:1.8}.contact-card{margin-top:30px;display:grid;gap:15px}.contact-line{display:flex;gap:13px;align-items:center;font-size:14px}.contact-line .service-icon{width:40px;height:40px;flex-basis:40px;font-size:16px}.contact-line small{display:block;color:var(--muted);font-size:10px}.form-card{background:var(--paper);padding:32px;border:1px solid var(--line);border-radius:25px;box-shadow:0 18px 55px #173b370b}.form-card h3{font:500 29px var(--serif);margin-bottom:7px}.form-card>p{font-size:12px;color:var(--muted);margin-bottom:24px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:11px;font-weight:800;color:#526a63}.field input,.field select,.field textarea{width:100%;padding:13px 14px;border:1px solid #dce4dc;border-radius:12px;background:#fffefa;color:var(--ink);outline:none;font-size:13px}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green2);box-shadow:0 0 0 3px #39786b18}.field textarea{min-height:115px;resize:vertical}.form-foot{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:18px}.form-foot small{max-width:220px;color:var(--muted);font-size:10px}.form-status{font-size:12px;color:var(--green);margin-top:12px;min-height:18px}
+.final-cta{padding:75px 0;background:#e9eee5}.final-inner{display:flex;justify-content:space-between;align-items:center;gap:30px}.final-inner h2{max-width:690px;margin-bottom:10px}.final-inner p{color:var(--muted);margin:0}footer{background:#12332f;color:#d4e1d8;padding:50px 0 25px}.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:45px;padding-bottom:38px}.footer-brand{font:500 28px var(--serif);color:white}.footer-grid p,.footer-grid a{font-size:12px;color:#b8cbc0}.footer-grid h4{font-size:11px;color:white;text-transform:uppercase;letter-spacing:.12em;margin:4px 0 15px}.footer-links{display:grid;gap:9px}.footer-bottom{border-top:1px solid #ffffff24;padding-top:20px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#9fb5a9;font-size:10px}.concept-label{background:#fff3e8;color:#79583f;text-align:center;font-size:10px;padding:8px 15px;letter-spacing:.04em}.back-top{position:fixed;right:22px;bottom:22px;width:45px;height:45px;border:0;border-radius:50%;background:var(--green);color:white;font-size:19px;box-shadow:var(--shadow);cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);transition:.2s;z-index:20}.back-top.visible{opacity:1;pointer-events:auto;transform:none}
+@media(max-width:900px){.navlinks{gap:15px}.hero-grid{gap:35px}.hero-photo{height:450px}.services-grid{grid-template-columns:repeat(2,1fr)}.feature-grid,.about-grid,.faq-layout,.contact-grid{gap:40px}.service-detail{gap:38px}.section{padding:78px 0}}
+@media(max-width:700px){.wrap{width:min(100% - 34px,1180px)}.announcement .wrap{justify-content:center;text-align:center}.announcement span:last-child{display:none}.nav{height:72px}.menu-toggle{display:block}.navlinks{display:none;position:fixed;inset:72px 0 auto;background:var(--paper);padding:20px 24px 28px;border-bottom:1px solid var(--line);box-shadow:var(--shadow);flex-direction:column;align-items:stretch;gap:0}.navlinks.open{display:flex}.navlinks a:not(.btn){padding:14px 0;border-bottom:1px solid var(--line)}.navlinks .btn{margin-top:16px}.hero{padding:52px 0 60px}.hero-grid{grid-template-columns:1fr;gap:35px}.hero-photo{height:420px;border-radius:38% 38% 22px 22px}.hero-visual{padding-left:15px;padding-right:10px}.round-note{right:0;width:88px;height:88px;font-size:13px}.trust-items{grid-template-columns:1fr;padding:8px 0}.trust-item{padding:15px 0;border-right:0;border-bottom:1px solid #d6e0d7}.trust-item:last-child{border:0}.section{padding:68px 0}.services-grid,.quote-grid,.process-grid{grid-template-columns:1fr}.service-card{min-height:unset}.service-detail,.service-detail.reverse{grid-template-columns:1fr;gap:25px;margin-top:55px}.service-detail.reverse .service-image{order:0}.service-image{height:300px}.feature-grid,.about-grid,.faq-layout,.contact-grid{grid-template-columns:1fr;gap:35px}.feature-points{gap:9px}.feature-point{padding:17px}.portrait{height:350px}.form-card{padding:23px}.final-inner{align-items:flex-start;flex-direction:column}.footer-grid{grid-template-columns:1fr 1fr;gap:28px}.footer-grid>div:first-child{grid-column:1/-1}}
+@media(max-width:430px){h1{font-size:49px}.hero-photo{height:350px}.hero-sticker{max-width:210px;padding:15px}.hero-sticker b{font-size:20px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.form-foot{align-items:flex-start;flex-direction:column}.feature-points{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr}.footer-grid>div:first-child{grid-column:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+</style>
 </head>
 <body>
-  <div class="disclaimer">Independent website redesign concept · Not the official Rachel Cares website</div>
-  <div class="topbar">
-    <div class="wrap"><span>A more welcoming way to find care and support</span><span>Illustrative concept for Rachel Cares</span></div>
-  </div>
-  <header>
-    <nav class="wrap" aria-label="Main navigation">
-      <a class="brand" href="#home" aria-label="Rachel Cares home"><span class="brand-mark">r</span><span>rachel cares<span style="color:#c18b70">.</span></span></a>
-      <div class="navlinks">
-        <a href="#care">Services</a><a href="#testimonials">Testimonials</a><a href="#team">Our team</a><a href="#contact" class="btn">Get in touch</a>
-      </div>
-    </nav>
-  </header>
-
-  <main id="home">
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <span class="eyebrow">Care, with people at the heart</span>
-          <h1>Support that feels <em>personal.</em></h1>
-          <p class="hero-copy">Good care is about more than a service. It is about listening, understanding what matters, and helping people feel comfortable, respected and supported in their own lives.</p>
-          <div class="hero-actions">
-            <a class="btn" href="#contact">Talk to our team <span aria-hidden="true" style="margin-left:9px">↗</span></a>
-            <a class="btn secondary" href="#care">Explore support</a>
-          </div>
-          <p class="note">A clear, calm starting point for people looking for care and for the families supporting them.</p>
-        </div>
-        <div class="hero-photo">
-          <img src="https://static.wixstatic.com/media/11062b_311a38e142264efeb56673c319b27d46~mv2.jpg/v1/fill/w_980%2Ch_653%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/11062b_311a38e142264efeb56673c319b27d46~mv2.jpg" alt="Care at home image used on the Rachel Cares website">
-          <div class="photo-caption"><strong>Care at home, tailored to you.</strong><span>Supporting people across the Porthcawl area.</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section white" id="care">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="eyebrow">Care and support</span>
-          <h2>Care that fits around your life.</h2>
-          <p>Rachel Cares Ltd provides domiciliary care in your own home, with support tailored to your needs. The team works with each client and their family to develop a personalised Support Plan and help people achieve their desired outcomes.</p>
-        </div>
-        <div class="service-list" aria-label="Rachel Cares services">
-          <div class="service-pill">Personal Care</div><div class="service-pill">Domestic Care</div><div class="service-pill">Companionship</div><div class="service-pill">Dementia Support</div><div class="service-pill">End of life care</div>
-        </div>
-        <div class="detail-grid">
-          <img class="detail-photo" src="https://static.wixstatic.com/media/aa1a40_3b81d1490e49417a8f7d3426b5216fab~mv2.jpg/v1/fill/w_491%2Ch_327%2Cal_c%2Cq_80%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/aa1a40_3b81d1490e49417a8f7d3426b5216fab~mv2.jpg" alt="Care service photograph from the Rachel Cares website">
-          <div class="detail-copy"><span class="eyebrow">Personal care</span><h2>Practical help, delivered with dignity.</h2><p class="intro">The existing Rachel Cares service information includes assistance with:</p><ul><li>Bathing, washing and dressing</li><li>Toileting needs</li><li>Managing medication</li><li>Meals, including preparation</li><li>Monitoring nutrition and fluid intake</li><li>Basic stoma and catheter care (changing bag)</li><li>Mobility, moving and handling</li></ul></div>
-        </div>
-        <p class="note">Service names and details are taken from the current Rachel Cares website. The full scope of each service should be confirmed by the business before launch.</p>
-      </div>
-    </section>
-
-    <section class="section" id="approach">
-      <div class="wrap approach">
-        <div class="approach-panel">
-          <span class="eyebrow" style="color:#d8e9df">A thoughtful approach</span>
-          <h2 style="margin-top:18px">Care starts with listening.</h2>
-          <p>Every person has their own routines, priorities and story. A good conversation is the first step towards understanding what support may be appropriate.</p>
-          <a class="btn" href="#contact" style="background:#fff;color:var(--green);border-color:#fff;margin-top:14px">Start a conversation</a>
-        </div>
-        <div class="steps">
-          <div class="step"><span class="step-num">1</span><div><h3>Tell us what matters</h3><p>Share what kind of support you are looking for and what is important to the person receiving care.</p></div></div>
-          <div class="step"><span class="step-num">2</span><div><h3>Talk through the options</h3><p>Have a clear conversation about needs, expectations and whether the service is a suitable fit.</p></div></div>
-          <div class="step"><span class="step-num">3</span><div><h3>Agree the next steps</h3><p>Make sure the plan, responsibilities and practical details are understood before anything begins.</p></div></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="trust-band">
-      <div class="wrap trust-inner"><div><strong>Rated “Excellent”</strong><br><span>Rachel Cares reports an Excellent rating across the board in its 2026 CIW inspection.</span></div><div><strong>100% Excellent</strong><br><span>Result reported in the 2025 Client Satisfaction Survey.</span></div></div>
-    </section>
-
-    <section class="section white" id="testimonials">
-      <div class="wrap"><div class="section-head"><span class="eyebrow">Feedback from clients</span><h2>Kind words from the people who know the care.</h2><p>Selected testimonials published on the Rachel Cares website.</p></div>
-        <div class="quote-grid">
-          <blockquote class="quote">“Would highly recommend. The care service is excellent. Nothing is too much trouble. We are very happy with the care we receive.”<small>Client feedback · December 2025</small></blockquote>
-          <blockquote class="quote">“The carers are friendly, reliable, professional and very thorough in all they do. Lovely people who really care.”<small>Client feedback · December 2025</small></blockquote>
-          <blockquote class="quote">“I am so pleased with the care my mum receives. It is Outstanding and my mum is very happy with her care.”<small>Client feedback · December 2025</small></blockquote>
-        </div>
-        <p class="note">Testimonials are reproduced from the public website. Names are not displayed.</p>
-      </div>
-    </section>
-
-    <section class="section" id="team">
-      <div class="wrap"><div class="section-head"><span class="eyebrow">Meet the team</span><h2>People behind the care.</h2><p>The current website introduces a wider team of care and management staff. Here is the owner and Care Services Director.</p></div>
-        <div class="team-feature"><img src="https://static.wixstatic.com/media/aa1a40_35fe09fd5c6b405ba1a0934506ba7058~mv2.png/v1/fill/w_189%2Ch_190%2Cal_c%2Clg_1%2Cq_85%2Cenc_avif%2Cquality_auto/Rachel.png" alt="Rachel Young, Rachel Cares"><div><h3 style="font-size:25px;margin:0 0 5px">Rachel Young</h3><strong>Owner / Care Services Director &amp; Manager</strong><p>Rachel and the team provide tailored home care support in the Porthcawl area.</p></div></div>
-      </div>
-    </section>
-
-    <section class="cta" id="contact">
-      <div class="wrap cta-inner">
-        <div><span class="eyebrow">Let's talk</span><h2>Looking for care or have a question?</h2><p>Get in touch with the team to start a conversation.</p><div class="contact-details"><a href="tel:07426989935">07426 989 935</a><a href="mailto:info@rachelcares.co.uk">info@rachelcares.co.uk</a></div></div>
-        <a class="btn" href="mailto:info@rachelcares.co.uk?subject=Care%20enquiry">Email Rachel Cares ↗</a>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap"><div><strong>rachel cares.</strong><br>Care that feels personal.</div><div>Independent redesign concept · Contact details and public content sourced from Rachel Cares</div></div>
-  </footer>
-</body>
-</html>
+<div class="concept-label">Independent website redesign concept · Prepared as a proposal, not the official Rachel Cares website</div>
+<div class="announcement"><div class="wrap"><span>Personalised home care and support in the Porthcawl area</span><span>Have a question? <a href="tel:07426989935">Call 07426 989 935</a></span></div></div>
+<header><nav class="nav wrap" aria-label="Main navigation"><a class="brand" href="#home"><span class="brand-mark">r</span><span>rachel cares<i>.</i></span></a><button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button><div class="navlinks"><a href="#services">Our services</a><a href="#approach">How it works</a><a href="#about">About us</a><a href="#stories">Testimonials</a><a href="#faq">FAQs</a><a class="btn" href="#contact">Contact the team ↗</a></div></nav></header>
+<main id="home">
+<section class="hero"><div class="wrap hero-grid"><div><span class="eyebrow">Care, with people at the heart</span><h1>Helping you feel at home, <em>every day.</em></h1><p class="lead">Good care is about more than a service. It is about listening, understanding what matters, and helping people feel comfortable, respected and supported in their own lives.</p><div class="hero-actions"><a class="btn" href="#contact">Talk to our team <span>↗</span></a><a class="btn outline" href="#services">Explore our care</a></div><div class="micro-trust"><div class="avatars"><span>♥</span><span>✿</span><span>♡</span></div><span><b>Care shaped around the individual</b><br>Start with a conversation, not a commitment.</span></div></div><div class="hero-visual"><img class="hero-photo" src="https://static.wixstatic.com/media/11062b_311a38e142264efeb56673c319b27d46~mv2.jpg/v1/fill/w_980%2Ch_653%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/11062b_311a38e142264efeb56673c319b27d46~mv2.jpg" alt="Care at home image from the Rachel Cares website"><div class="round-note">Kindness<br>in every<br>little thing</div><div class="hero-sticker"><b>Care that feels personal.</b><span>Supporting people across the Porthcawl area.</span></div></div></div></section>
+<div class="trust-strip"><div class="wrap trust-items"><div class="trust-item"><span class="trust-icon">♡</span><div><b>Personalised support</b><small>Care shaped around individual needs</small></div></div><div class="trust-item"><span class="trust-icon">⌂</span><div><b>Care in your own home</b><small>Support in familiar surroundings</small></div></div><div class="trust-item"><span class="trust-icon">✳</span><div><b>A local care team</b><small>Serving the Porthcawl area</small></div></div></div></div>
+<section class="section white" id="services"><div class="wrap"><div class="section-head"><span class="eyebrow">Our services</span><h2>The right support for <em>your everyday.</em></h2><p>Rachel Cares provides domiciliary care in your own home. Support is discussed with each person and their family, with a personalised Support Plan designed around their needs and desired outcomes.</p></div><div class="services-grid">
+<article class="service-card"><span class="service-icon">♡</span><h3>Personal care</h3><p>Practical, respectful assistance with personal routines and day-to-day care.</p><a class="text-link" href="#personal-care">Explore personal care ↗</a></article>
+<article class="service-card"><span class="service-icon">⌂</span><h3>Domestic care</h3><p>Help with everyday tasks around the home to make daily life more manageable.</p><a class="text-link" href="#domestic-care">Explore domestic care ↗</a></article>
+<article class="service-card"><span class="service-icon">☼</span><h3>Companionship</h3><p>Friendly company and social support that recognises the value of connection.</p><a class="text-link" href="#companionship">Explore companionship ↗</a></article>
+<article class="service-card"><span class="service-icon">✿</span><h3>Dementia support</h3><p>Support for people living with dementia, approached with patience and respect.</p><a class="text-link" href="#dementia">Explore dementia support ↗</a></article>
+<article class="service-card"><span class="service-icon">☾</span><h3>End of life care</h3><p>Considerate support during a particularly sensitive time for individuals and families.</p><a class="text-link" href="#end-of-life">Explore end of life care ↗</a></article>
+<article class="service-card"><span class="service-icon">✉</span><h3>Not sure what you need?</h3><p>Talk to the team about your circumstances and the kind of help you are looking for.</p><a class="text-link" href="#contact">Ask us a question ↗</a></article></div><p class="section-foot">The service categories above are listed on the existing Rachel Cares website. Please confirm the current scope and availability of each service before publication.</p>
+<div class="service-detail" id="personal-care"><img class="service-image" src="https://static.wixstatic.com/media/aa1a40_3b81d1490e49417a8f7d3426b5216fab~mv2.jpg/v1/fill/w_491%2Ch_327%2Cal_c%2Cq_80%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/aa1a40_3b81d1490e49417a8f7d3426b5216fab~mv2.jpg" alt="Care service photograph from Rachel Cares"><div class="service-copy"><span class="eyebrow">Personal care</span><h2>Practical help, delivered with dignity.</h2><p>The current website describes support with a range of personal care tasks. The exact support provided is agreed with the individual and set out in their care plan.</p><ul class="check-list"><li>Bathing, washing and dressing</li><li>Toileting needs</li><li>Managing medication</li><li>Meal preparation</li><li>Monitoring nutrition and fluid intake</li><li>Basic stoma and catheter care (changing bag)</li><li>Mobility, moving and handling</li></ul><a class="btn outline" href="#contact">Discuss personal care ↗</a></div></div>
+<div class="service-detail reverse" id="domestic-care"><img class="service-image" src="https://static.wixstatic.com/media/11062b_311a38e142264efeb56673c319b27d46~mv2.jpg/v1/fill/w_980%2Ch_653%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/11062b_311a38e142264efeb56673c319b27d46~mv2.jpg" alt="Home care image from Rachel Cares"><div class="service-copy"><span class="eyebrow">Domestic care</span><h2>A little help can make a big difference.</h2><p>Domestic care is one of the service categories listed by Rachel Cares. Talk with the team about the household tasks where support may be helpful and what can be included in an agreed plan.</p><a class="btn outline" href="#contact">Ask about domestic care ↗</a></div></div>
+<div class="service-detail" id="companionship"><img class="service-image" src="https://static.wixstatic.com/media/11062b_311a38e142264efeb56673c319b27d46~mv2.jpg/v1/fill/w_980%2Ch_653%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/11062b_311a38e142264efeb56673c319b27d46~mv2.jpg" alt="Care at home image"><div class="service-copy"><span class="eyebrow">Companionship</span><h2>Because feeling connected matters.</h2><p>Companionship is listed among the services offered by Rachel Cares. Contact the team to discuss the type of social support that may be suitable and available.</p><a class="btn outline" href="#contact">Ask about companionship ↗</a></div></div>
+<div class="service-detail reverse" id="dementia"><img class="service-image" src="https://static.wixstatic.com/media/aa1a40_3b81d1490e49417a8f7d3426b5216fab~mv2.jpg/v1/fill/w_491%2Ch_327%2Cal_c%2Cq_80%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/aa1a40_3b81d1490e49417a8f7d3426b5216fab~mv2.jpg" alt="Care service image"><div class="service-copy"><span class="eyebrow">Dementia support</span><h2>Support that sees the person.</h2><p>Rachel Cares lists dementia support as one of its care services. The team can discuss an individual's needs, routines and the support options available.</p><a class="btn outline" href="#contact">Ask about dementia support ↗</a></div></div>
+<div class="service-detail" id="end-of-life"><img class="service-image" src="https://static.wixstatic.com/media/11062b_311a38e142264efeb56673c319b27d46~mv2.jpg/v1/fill/w_980%2Ch_653%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/11062b_311a38e142264efeb56673c319b27d46~mv2.jpg" alt="Care at home image"><div class="service-copy"><span class="eyebrow">End of life care</span><h2>Thoughtful support for a sensitive time.</h2><p>End of life care is listed on the existing Rachel Cares website. Please contact the team to discuss individual circumstances and the support that can be provided.</p><a class="btn outline" href="#contact">Speak with the team ↗</a></div></div>
+</div></section>
+<section class="feature-band" id="approach"><div class="wrap feature-grid"><div><span class="eyebrow">A thoughtful approach</span><h2>Care starts with <em>listening.</em></h2><p>Every person has their own routines, priorities and story. A good conversation is the first step towards understanding what support may be appropriate.</p><a class="btn light" href="#contact">Start a conversation ↗</a></div><div class="feature-points"><div class="feature-point"><b>Respect</b><span>Recognising each person's preferences, privacy and dignity.</span></div><div class="feature-point"><b>Understanding</b><span>Taking time to hear what matters to the person and their family.</span></div><div class="feature-point"><b>Personal plans</b><span>Working towards an agreed Support Plan based on individual needs.</span></div><div class="feature-point"><b>Clear communication</b><span>Making expectations and next steps easier to understand.</span></div></div></div></section>
+<section class="section"><div class="wrap"><div class="section-head"><span class="eyebrow">Getting started</span><h2>A clear first step, then <em>one at a time.</em></h2><p>Choosing care can feel like a lot to navigate. The first step can simply be a conversation with the team.</p></div><div class="process-grid"><article class="process"><span class="number">01</span><h3>Tell us what matters</h3><p>Share what kind of support you are looking for and what is important to the person receiving care.</p></article><article class="process"><span class="number">02</span><h3>Talk through the options</h3><p>Discuss needs, expectations and whether the service is a suitable fit for the circumstances.</p></article><article class="process"><span class="number">03</span><h3>Agree the next steps</h3><p>Make sure the plan, responsibilities and practical details are understood before anything begins.</p></article></div></div></section>
+<section class="trust-strip"><div class="wrap trust-items"><div class="trust-item"><span class="trust-icon">✳</span><div><b>“Excellent” inspection result</b><small>Rachel Cares reports an Excellent rating across the board in its 2026 CIW inspection.</small></div></div><div class="trust-item"><span class="trust-icon">♡</span><div><b>Client satisfaction</b><small>The business reports 100% Excellent in its 2025 client satisfaction survey.</small></div></div><div class="trust-item"><span class="trust-icon">⌂</span><div><b>Local service</b><small>Home care support in the Porthcawl area.</small></div></div></div></section>
+<section class="section white" id="stories"><div class="wrap"><div class="section-head"><span class="eyebrow">Feedback from clients</span><h2>Kind words from people who <em>know the care.</em></h2><p>Selected testimonials published on the Rachel Cares website.</p></div><div class="quote-grid"><figure class="quote"><div class="stars">★★★★★</div><blockquote>“Would highly recommend. The care service is excellent. Nothing is too much trouble. We are very happy with the care we receive.”</blockquote><small>Client feedback · December 2025</small></figure><figure class="quote"><div class="stars">★★★★★</div><blockquote>“The carers are friendly, reliable, professional and very thorough in all they do. Lovely people who really care.”</blockquote><small>Client feedback · December 2025</small></figure><figure class="quote"><div class="stars">★★★★★</div><blockquote>“I am so pleased with the care my mum receives. It is Outstanding and my mum is very happy with her care.”</blockquote><small>Client feedback · December 2025</small></figure></div><p class="review-note">Testimonials reproduced from the public Rachel Cares website. Names are not displayed.</p></div></section>
+<section class="section" id="about"><div class="wrap about-grid"><div class="portrait-wrap"><img class="portrait" src="https://static.wixstatic.com/media/aa1a40_35fe09fd5c6b405ba1a0934506ba7058~mv2.png/v1/fill/w_189%2Ch_190%2Cal_c%2Clg_1%2Cq_85%2Cenc_avif%2Cquality_auto/Rachel.png" alt="Rachel Young, Rachel Cares"><div class="portrait-caption"><b>Rachel Young</b><span>Owner / Care Services Director &amp; Manager</span></div></div><div class="about-copy"><span class="eyebrow">Meet Rachel</span><h2>Care is personal. So is <em>our approach.</em></h2><p>The existing Rachel Cares website introduces Rachel Young as Owner and Care Services Director &amp; Manager. Rachel and the team provide tailored home care support in the Porthcawl area.</p><p>The business describes working with clients and their families to develop a personalised Support Plan and help people achieve their desired outcomes.</p><div class="about-signoff">Rachel Cares</div></div></div></section>
+<section class="section white" id="faq"><div class="wrap faq-layout"><div class="faq-intro"><span class="eyebrow">A few answers</span><h2>Questions you may <em>have.</em></h2><p>Thinking about care often starts with questions. If you cannot find what you need here, contact the team directly.</p><a class="text-link" href="#contact">Ask us something else ↗</a></div><div class="faq-list">
+<div class="faq-item open"><button class="faq-question" aria-expanded="true"><span>What area does Rachel Cares serve?</span><span>+</span></button><div class="faq-answer"><div><p>The current website identifies the Porthcawl area. Contact the team to confirm whether support is available at a particular address.</p></div></div></div>
+<div class="faq-item"><button class="faq-question" aria-expanded="false"><span>What types of care are listed?</span><span>+</span></button><div class="faq-answer"><div><p>The website lists Personal Care, Domestic Care, Companionship, Dementia Support and End of life care. The availability and scope of each service should be discussed with the team.</p></div></div></div>
+<div class="faq-item"><button class="faq-question" aria-expanded="false"><span>Can support be tailored to an individual?</span><span>+</span></button><div class="faq-answer"><div><p>Rachel Cares describes working with each client and their family to develop a personalised Support Plan based on individual needs and desired outcomes.</p></div></div></div>
+<div class="faq-item"><button class="faq-question" aria-expanded="false"><span>How do I find out whether care is available?</span><span>+</span></button><div class="faq-answer"><div><p>The best first step is to contact the team, explain the kind of support you are looking for and ask about availability and next steps.</p></div></div></div>
+<div class="faq-item"><button class="faq-question" aria-expanded="false"><span>How can I speak to Rachel Cares?</span><span>+</span></button><div class="faq-answer"><div><p>Call 07426 989 935 or email info@rachelcares.co.uk. You can also use the enquiry form below to prepare an email.</p></div></div></div>
+</div></div></section>
+<section class="section contact-section" id="contact"><div class="wrap contact-grid"><div class="contact-copy"><span class="eyebrow">Get in touch</span><h2>Let's talk about the <em>support you need.</em></h2><p>Whether you are looking for care for yourself or someone close to you, the first step is a conversation. Contact Rachel Cares to discuss your circumstances and ask any questions.</p><div class="contact-card"><a class="contact-line" href="tel:07426989935"><span class="service-icon">☎</span><span><small>Call the team</small><b>07426 989 935</b></span></a><a class="contact-line" href="mailto:info@rachelcares.co.uk"><span class="service-icon">✉</span><span><small>Email</small><b>info@rachelcares.co.uk</b></span></a><div class="contact-line"><span class="service-icon">⌂</span><span><small>Service area</small><b>Porthcawl and surrounding area</b></span></div></div></div>
+<form class="form-card" id="enquiry-form"><h3>Send an enquiry</h3><p>Fill in the details and your email app will open with your message ready to send.</p><div class="form-grid"><div class="field"><label for="name">Your name *</label><input id="name" name="name" autocomplete="name" required placeholder="Full name"></div><div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" autocomplete="tel" placeholder="Your number"></div><div class="field full"><label for="email">Email address *</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div><div class="field full"><label for="topic">What would you like to discuss?</label><select id="topic" name="topic"><option value="General enquiry">General enquiry</option><option>Personal care</option><option>Domestic care</option><option>Companionship</option><option>Dementia support</option><option>End of life care</option><option>Other</option></select></div><div class="field full"><label for="message">Your message *</label><textarea id="message" name="message" required placeholder="Tell us a little about the support you are looking for..."></textarea></div></div><div class="form-foot"><small>This form does not submit information to a server. It opens your email application with the details you entered.</small><button class="btn" type="submit">Prepare email ↗</button></div><div class="form-status" id="form-status" role="status" aria-live="polite"></div></form></div></section>
+<section class="final-cta"><div class="wrap final-inner"><div><span class="eyebrow">Here when you need us</span><h2>Start with a simple conversation.</h2><p>Talk to the Rachel Cares team about what matters to you.</p></div><a class="btn" href="tel:07426989935">Call 07426 989 935 ↗</a></div></section>
+</main>
+<footer><div class="wrap"><div class="footer-grid"><div><div class="footer-brand">rachel cares.</div><p>Personalised home care and support in the Porthcawl area.</p></div><div><h4>Explore</h4><div class="footer-links"><a href="#services">Our services</a><a href="#approach">How it works</a><a href="#about">About us</a><a href="#stories">Testimonials</a><a href="#faq">FAQs</a></div></div><div><h4>Contact</h4><div class="footer-links"><a href="tel:07426989935">07426 989 935</a><a href="mailto:info@rachelcares.co.uk">info@rachelcares.co.uk</a><a href="#contact">Send an enquiry</a></div></div></div><div class="footer-bottom"><span>© Rachel Cares · Website redesign concept</span><span>Public content and contact details sourced from the existing website. Business approval required before launch.</span></div></div></footer>
+<button class="back-top" aria-label="Back to top">↑</button>
+<script>
+const menuButton=document.querySelector('.menu-toggle'),navLinks=document.querySelector('.navlinks');
+menuButton.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?'Close navigation':'Open navigation');menuButton.textContent=open?'×':'☰';document.body.classList.toggle('menu-open',open)});
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('open');menuButton.setAttribute('aria-expanded','false');menuButton.setAttribute('aria-label','Open navigation');menuButton.textContent='☰';document.body.classList.remove('menu-open')}));
+document.querySelectorAll('.faq-question').forEach(button=>button.addEventListener('click',()=>{const item=button.closest('.faq-item');const open=item.classList.toggle('open');button.setAttribute('aria-expanded',String(open))}));
+const backTop=document.querySelector('.back-top');window.addEventListener('scroll',()=>backTop.classList.toggle('visible',window.scrollY>650),{passive:true});backTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+document.getElementById('enquiry-form').addEventListener('submit',event=>{event.preventDefault();const form=event.currentTarget;if(!form.reportValidity())return;const data=new FormData(form);const subject=encodeURIComponent('Care enquiry: '+data.get('topic'));const body=encodeURIComponent('Name: '+data.get('name')+'\nEmail: '+data.get('email')+'\nPhone: '+(data.get('phone')||'Not provided')+'\nEnquiry type: '+data.get('topic')+'\n\nMessage:\n'+data.get('message'));document.getElementById('form-status').textContent='Opening your email application. Please review and send the message there.';window.location.href='mailto:info@rachelcares.co.uk?subject='+subject+'&body='+body});
+</script>
+</body></html>
