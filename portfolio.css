@@ -983,3 +983,7 @@
   .footer-inner { flex-wrap: wrap; gap: 1rem; }
   .footer nav { gap: .75rem; }
 }
+
+/* Home contact invitation */
+.home-cta { background: rgba(11, 13, 19, .35); }
+.home-cta .btn { margin-top: 1.5rem; }
